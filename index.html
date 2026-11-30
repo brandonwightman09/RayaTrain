@@ -480,7 +480,7 @@ function phaseCues(pk,lift){
     <div class="cue warn"><b>Load check:</b> If the bar slows to a grind, you've lost the point — that rep is done, cut the set.</div>`;
   if(pk==='deload')return `<span class="ct">Deload — crisp and easy</span>
     <div class="cue"><b>How:</b> Normal tempo, 60%, sharp clean reps. Leave plenty in the tank — you're recovering into your retest, not training.</div>
-    <div class="cue"><b>Next week is the retest week:</b> one lift per day, Mon/Wed/Fri/Sat. This week is just about arriving there fresh.</div>`;
+    <div class="cue"><b>Next week is the retest week:</b> two lifts a day (one upper, one lower), Monday and Wednesday. This week is just about arriving there fresh.</div>`;
   if(pk==='retest')return `<span class="ct">Retest — set the number for the next cycle</span>
     <div class="cue"><b>How:</b> Warm up properly, then work up in 3–5 jumps to a true heavy single (or a clean triple if singles feel off). Stop at the first grind — the rep you couldn't repeat isn't the number.</div>
     <div class="cue"><b>Then:</b> Enter the new max on the Maxes tab. A triple counts: the app converts it to an e1RM.</div>`;
@@ -600,8 +600,9 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
    4:{focus:'Conditioning',cond:'thu',iron:true},
    5:{focus:'Lower Strength',primary:'trap_bar',hip:true},
    6:{focus:'Upper Strength + Run',primary:'bench',iron:true,run:true},0:null}[dow];}
-  else if(isRetest){const L={1:'bench',3:'belt_squat',5:'press',6:'trap_bar'}[dow];
-    D=L?{focus:`Retest — ${LIFTNAME[L]}`,primary:L,hip:!!LOWER_LIFT[L],iron:!LOWER_LIFT[L]}:({2:{focus:'Conditioning',cond:'tue'},4:{focus:'Conditioning',cond:'thu',iron:true}}[dow]||null);}
+  else if(isRetest){// 11/30 Brandon: one upper + one lower per day so the retest wraps up by Wednesday (upper first while fresh)
+    const P={1:['bench','belt_squat'],3:['press','trap_bar']}[dow];
+    D=P?{focus:`Retest — ${LIFTNAME[P[0]]} + ${LIFTNAME[P[1]]}`,primary:P[0],primary2:P[1],hip:true,iron:true}:({2:{focus:'Conditioning',cond:'tue'},4:{focus:'Conditioning',cond:'thu',iron:true}}[dow]||null);}
   else{const slot={1:0,3:1,5:2}[dow];
     if(slot!==undefined){const L=liftFor(week,slot);D={focus:(LOWER_LIFT[L]?'Lower':'Upper')+' Strength',primary:L,hip:!!LOWER_LIFT[L],iron:!LOWER_LIFT[L]};}
     else D={2:{focus:'Conditioning',cond:'tue'},4:{focus:'Conditioning',cond:'thu',iron:true},
@@ -622,6 +623,10 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
     blocks.push({t:'primary',key:'primary',cat:`Strength · ${ph.name}`,lift:D.primary,swap:D.primary,rxObj:rx,name:LIFTNAME[D.primary],
       rx:isPeak?`${rx.sets} rounds · ${rx.reps} @ ${rx.pct}% → ${ctrText(D.primary)}`:`${rx.sets}×${rx.reps} @ ${rx.pct}%`,tempo:rx.tempo,contrast:isPeak&&CONTRAST[D.primary]?CONTRAST[D.primary]:null,html:isPeak?peakHtml(D.primary):phaseCues(ph.key,D.primary)});
   }
+  if(D.primary2){const rx2=primaryRx(week,D.primary2,dow);
+    blocks.push({t:'primary',key:'primary2',cat:`Strength · ${ph.name} · 2nd lift`,lift:D.primary2,swap:D.primary2,rxObj:rx2,name:LIFTNAME[D.primary2],
+      rx:`${rx2.sets}×${rx2.reps} @ ${rx2.pct}%`,tempo:rx2.tempo,contrast:null,
+      html:`<div class="cue"><b>Second lift today:</b> rest about 10 minutes after the ${LIFTNAME[D.primary]}, then do a full warm-up ramp again — don't skip the light jumps just because you're already warm.</div>`+phaseCues(ph.key,D.primary2)});}
   if(D.primary&&!isPeak&&!isDeload&&!isRetest){
     const acc={belt_squat:[['Romanian Deadlift','3×8 @ RPE 7',VID.rdl],['Walking Lunge','3×10/leg',VID.lunge]],
       trap_bar:[['Belt Squat (secondary)','3×8 @ RPE 7',VID.belt_squat],['Nordic / Ham Curl','3×8',VID.nordic]],
