@@ -1150,6 +1150,54 @@ const Clock={mode:null,cfg:{},iv:null,pstart:0,pausedAt:0,running:false,phases:[
    $('bigclock').textContent='Done';$('bigclock').classList.remove('warn');$('trPhase').style.display='none';$('trLbl').textContent='Complete';$('trMeta').textContent='';$('trGo').textContent='Start';}};
 
 function safeReload(){return STATE&&!$('wiz').classList.contains('on')&&!$('trun').classList.contains('on')&&!Wiz.active;}
+// ---- Recovery card: last night's sleep / HRV / resting HR from Apple Health (Zepp band) ----
+// Rows arrive in lift_health_daily from the iPhone Shortcut via the lift-health-ingest function.
+let HEALTH=[];
+const Recovery={
+ async fetch(){try{const r=await fetch(SB+'/lift_health_daily?order=day.desc&limit=60',{headers:H});HEALTH=r.ok?await r.json():[];}catch(e){HEALTH=[];}},
+ hm(m){if(m==null)return '—';return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';},
+ stats(a){const v=a.filter(x=>x!=null&&isFinite(x)).map(Number);if(!v.length)return null;
+   const m=v.reduce((x,y)=>x+y,0)/v.length,sd=Math.sqrt(v.reduce((x,y)=>x+(y-m)**2,0)/v.length);return {m,sd,n:v.length};},
+ card(){
+   const now=new Date();if(selDow!==now.getDay())return '';
+   if(!HEALTH.length)return `<div class="card" id="recCard"><div class="eyebrow">Recovery</div><div class="sub">No band data yet. It shows up here after your iPhone Shortcut runs.</div></div>`;
+   const today=localISO(now),L=HEALTH[0],fresh=L.day===today;
+   const base=HEALTH.filter(r=>r.day<L.day).slice(0,30);                  // up to 30 nights before the latest
+   const hB=this.stats(base.map(r=>+r.hrv_ms)),rB=this.stats(base.map(r=>+(r.rhr_bpm??r.sleep_hr_min))),sB=this.stats(base.map(r=>+r.sleep_min));
+   const last7=HEALTH.slice(0,7).map(r=>+r.hrv_ms).filter(x=>x>0),h7=last7.length?last7.reduce((a,b)=>a+b,0)/last7.length:null;
+   const ready=hB&&hB.n>=7;
+   const flags=[];
+   // HRV: 7-night average vs your 30-night normal band (mean ± 0.5 SD, the smallest-worthwhile-change band used in HRV-guided training)
+   let hrvTxt='';if(L.hrv_ms!=null){hrvTxt=`${Math.round(L.hrv_ms)} ms`;
+     if(ready&&h7!=null){const lo=hB.m-0.5*hB.sd,hi=hB.m+0.5*hB.sd;
+       if(h7<lo){flags.push('HRV trend below your normal');hrvTxt+=` <span style="color:var(--red)">▼ 7-night ${Math.round(h7)} vs normal ${Math.round(lo)}–${Math.round(hi)}</span>`;}
+       else hrvTxt+=` <span class="mut">· 7-night ${Math.round(h7)}, normal ${Math.round(lo)}–${Math.round(hi)}</span>`;}}
+   const rv=L.rhr_bpm!=null?+L.rhr_bpm:(L.sleep_hr_min!=null?+L.sleep_hr_min:null),rLab=L.rhr_bpm!=null?'Resting HR':'Lowest HR';
+   let rhrTxt='';if(rv!=null){rhrTxt=`${Math.round(rv)} bpm`;
+     if(rB&&rB.n>=7){const d=rv-rB.m;if(d>=5){flags.push(rLab+' up '+Math.round(d)+' bpm');rhrTxt+=` <span style="color:var(--red)">▲ ${Math.round(d)} over your ${Math.round(rB.m)} avg</span>`;}
+       else rhrTxt+=` <span class="mut">· avg ${Math.round(rB.m)}</span>`;}}
+   let slTxt='';if(L.sleep_min!=null){slTxt=this.hm(L.sleep_min);
+     if(L.sleep_min<360)flags.push('under 6 h sleep');
+     const st=[['Deep',L.deep_min],['REM',L.rem_min],['Core',L.core_min],['Awake',L.awake_min]].filter(x=>x[1]!=null).map(x=>x[0]+' '+this.hm(x[1]).replace('0h ','')).join(' · ');
+     if(st)slTxt+=` <span class="mut">· ${st}</span>`;if(sB&&sB.n>=7)slTxt+=` <span class="mut">· avg ${this.hm(Math.round(sB.m))}</span>`;}
+   const row=(lab,v)=>{if(!v)return '';const i=v.indexOf(' <span');const main=i<0?v:v.slice(0,i),rest=i<0?'':v.slice(i+1).replace(/^(<span[^>]*>)· /,'$1');
+     return `<div style="display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--border)"><div style="width:92px;flex-shrink:0;font-size:12px;color:var(--muted);padding-top:2px">${lab}</div><div style="flex:1"><div style="font-size:16px;font-weight:700">${main}</div>${rest?`<div style="font-size:12px;margin-top:2px">${rest}</div>`:''}</div></div>`;};
+   let verdict,col;
+   if(!ready){verdict=`Building your baseline · ${hB?hB.n:0}/7 nights`;col='var(--muted)';}
+   else if(!flags.length){verdict='Recovery normal';col='var(--green)';}
+   else if(flags.length===1){verdict='One flag · '+flags[0];col='var(--yellow)';}
+   else{verdict='Below normal · '+flags.join(', ');col='var(--red)';}
+   return `<div class="card" id="recCard"><div class="eyebrow">Recovery · ${fresh?'last night':'latest '+fmtD(L.day)}</div>
+     <div style="font-size:14px;font-weight:600;color:${col};margin:6px 0 10px">${verdict}</div>
+     ${row('Sleep',slTxt)}${row('HRV',hrvTxt)}${row(rLab,rhrTxt)}${row('Blood oxygen',L.spo2_pct!=null?Math.round(L.spo2_pct)+'%':'')}
+     ${fresh?'':`<div class="hint" style="margin-top:8px">Nothing for last night yet. Open the Zepp app so it syncs, then close it.</div>`}</div>`;}
+};
+(function(){
+  const _load=load,_today=renderToday;
+  load=async function(){await Recovery.fetch();return _load.apply(this,arguments);};
+  renderToday=function(){_today.apply(this,arguments);const h=Recovery.card();if(!h)return;
+    const d=$('draftCard');if(d)d.insertAdjacentHTML('afterend',h);else $('todayBody').insertAdjacentHTML('afterbegin',h);};
+})();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&safeReload())load();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&safeReload())load();});
