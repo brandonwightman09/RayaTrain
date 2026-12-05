@@ -391,6 +391,27 @@ const HIP=[['90/90 Hip Switches','2×8/side',yts('90 90 hip switch squat univers
 const e1rm=(w,r)=>r<=1?w:Math.round(w*(1+r/30));
 const localISO=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};   // local calendar date (toISOString is UTC: wrong day in the evening)
 const wtFromMax=(max,pct)=>max?Math.round(max*pct/100/5)*5:null;
+// 12/5 Brandon (back): never more than 335 lb on the trap-bar deadlift slot, whatever the max says.
+const BAR_CAP={trap_bar:335};
+const loadFor=(lift,rx,mx)=>{const w=wtFromMax(mx!==undefined?mx:MAXES[lift]?.working_max,rx.pct),c=BAR_CAP[lift];return w&&c&&w>c?c:w;};
+function capAdapt(lift,rx,pk){const cap=BAR_CAP[lift],mx=MAXES[lift]?.working_max;if(!cap||!mx)return rx;
+  const want=wtFromMax(mx,rx.pct);if(!want||want<=cap)return rx;
+  const rmAt=w=>30*(mx/w-1);                                  // reps to failure at w (Epley, same basis as e1rm)
+  const rir=Math.max(0,rmAt(want)-rx.reps),eq=Math.round(rmAt(cap)-rir);   // reps at the cap that leave the same in reserve
+  const o={...rx,capLb:cap,wantLb:want};const up=n=>Math.min(Math.max(rx.reps,eq),rx.reps+n);
+  if(pk==='eccentric'){o.reps=up(1);o.tempo='8-0-X-1 · 1–2" deficit (stand on a plate)';
+    o.capWhy='Slower 8-second lower from a 1–2" deficit: the extra range and time under load make 335 do the job of the heavier weight.';}
+  else if(pk==='isometric'){o.reps=up(1);o.tempo='3-sec pause just off the floor + 3-sec pause below the knee';
+    o.capWhy='Two longer pauses: more time at the sticking points instead of more plates.';}
+  else if(pk==='concentric'){o.reps=up(1);o.sets=rx.sets+1;o.tempo=rx.tempo+' · then 3 vertical jumps';
+    o.capWhy='Max-speed pulls at 335 with one extra set, and 3 vertical jumps straight after each set to cover the power the heavier bar would have trained.';}
+  else if(pk==='peak'){o.reps=up(1);o.capWhy='Contrast rounds at 335: the explosive moves after each set carry the peak.';}
+  else if(pk==='retest'){o.sets=1;o.reps=Math.min(10,Math.max(1,Math.round(rmAt(cap))-1));o.pct=100;o.tempo='rep test at 335 — stop at the first grind';
+    o.capWhy='No heavy single. Work up to 335, then one set of as many clean, fast reps as you can (stop at the first grind, 10 max). New max ≈ 335 × (1 + reps/30): 3→369 · 4→380 · 5→391 · 6→402 · 7→413 · 8→424 · 9→436 · 10→447. Enter that on the Maxes tab (its 1RM calculator does the same math).';}
+  else return rx;
+  return o;}
+const capCue=rx=>rx.capLb?`<div class="cue warn"><b>335 lb cap:</b> the plan called for ${rx.wantLb} lb. ${rx.capWhy}</div>`:'';
+const rxLine=rx=>rx.capLb?`${rx.sets}×${rx.reps} @ ${rx.capLb} lb (capped)`:`${rx.sets}×${rx.reps} @ ${rx.pct}%`;
 
 const SUBS={
  belt_squat:[{name:'Belt Squat',note:'Primary — spine-sparing, hip-loaded',u:VID.belt_squat},
@@ -619,14 +640,14 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
   if(D.hip)blocks.push({t:'circuit',key:'hip',cat:'Prep · Hips',name:'Hip Stability Sequence',rx:'4 movements',
     html:`<span class="ct">Squat U — stability-biased</span>`,items:HIP.map(([n,r,u])=>[n,`<b>${r}</b>`,u])});
   if(D.primary){
-    const rx=primaryRx(week,D.primary,dow);
+    const rx=capAdapt(D.primary,primaryRx(week,D.primary,dow),ph.key);
     blocks.push({t:'primary',key:'primary',cat:`Strength · ${ph.name}`,lift:D.primary,swap:D.primary,rxObj:rx,name:LIFTNAME[D.primary],
-      rx:isPeak?`${rx.sets} rounds · ${rx.reps} @ ${rx.pct}% → ${ctrText(D.primary)}`:`${rx.sets}×${rx.reps} @ ${rx.pct}%`,tempo:rx.tempo,contrast:isPeak&&CONTRAST[D.primary]?CONTRAST[D.primary]:null,html:isPeak?peakHtml(D.primary):phaseCues(ph.key,D.primary)});
+      rx:isPeak?`${rx.sets} rounds · ${rx.reps} @ ${rx.capLb?rx.capLb+' lb (capped)':rx.pct+'%'} → ${ctrText(D.primary)}`:rxLine(rx),tempo:rx.tempo,contrast:isPeak&&CONTRAST[D.primary]?CONTRAST[D.primary]:null,html:capCue(rx)+(isPeak?peakHtml(D.primary):phaseCues(ph.key,D.primary))});
   }
-  if(D.primary2){const rx2=primaryRx(week,D.primary2,dow);
+  if(D.primary2){const rx2=capAdapt(D.primary2,primaryRx(week,D.primary2,dow),ph.key);
     blocks.push({t:'primary',key:'primary2',cat:`Strength · ${ph.name} · 2nd lift`,lift:D.primary2,swap:D.primary2,rxObj:rx2,name:LIFTNAME[D.primary2],
-      rx:`${rx2.sets}×${rx2.reps} @ ${rx2.pct}%`,tempo:rx2.tempo,contrast:null,
-      html:`<div class="cue"><b>Second lift today:</b> rest about 10 minutes after the ${LIFTNAME[D.primary]}, then do a full warm-up ramp again — don't skip the light jumps just because you're already warm.</div>`+phaseCues(ph.key,D.primary2)});}
+      rx:rxLine(rx2),tempo:rx2.tempo,contrast:null,
+      html:capCue(rx2)+`<div class="cue"><b>Second lift today:</b> rest about 10 minutes after the ${LIFTNAME[D.primary]}, then do a full warm-up ramp again — don't skip the light jumps just because you're already warm.</div>`+phaseCues(ph.key,D.primary2)});}
   if(D.primary&&!isPeak&&!isDeload&&!isRetest){
     const acc={belt_squat:[['Romanian Deadlift','3×8 @ RPE 7',VID.rdl],['Walking Lunge','3×10/leg',VID.lunge]],
       trap_bar:[['Belt Squat (secondary)','3×8 @ RPE 7',VID.belt_squat],['Nordic / Ham Curl','3×8',VID.nordic]],
@@ -773,9 +794,9 @@ function renderToday(){
 
 function togBlk(el){el.classList.toggle('open');const d=el.nextElementSibling;if(d)d.classList.toggle('on',el.classList.contains('open'));}
 function blockDetail(b){
-  if(b.t==='primary'){const mx=MAXES[b.lift]?.working_max,w=wtFromMax(mx,b.rxObj.pct);
+  if(b.t==='primary'){const mx=MAXES[b.lift]?.working_max,w=loadFor(b.lift,b.rxObj);
     const rows=Array.from({length:b.rxObj.sets},(_,j)=>`<div class="pl"><span>Set ${j+1}</span><span>${b.rxObj.reps} × ${w?w+' lb':'set max'}</span></div>`).join('');
-    return `${rows}${b.contrast?`<div class="pkprev">⚡ After EVERY heavy set, no rest: ${b.contrast.map(([n,r])=>n+' ×'+r).join(' → ')}</div>`:''}<div class="hint">${w?`${b.rxObj.pct}% of ${Math.round(mx)} working max`:'No max entered yet — set it on the Maxes tab'} · tempo ${b.tempo}</div>`;}
+    return `${rows}${b.contrast?`<div class="pkprev">⚡ After EVERY heavy set, no rest: ${b.contrast.map(([n,r])=>n+' ×'+r).join(' → ')}</div>`:''}<div class="hint">${w?(b.rxObj.capLb?`capped at ${b.rxObj.capLb} lb (plan: ${b.rxObj.wantLb})`:`${b.rxObj.pct}% of ${Math.round(mx)} working max`):'No max entered yet — set it on the Maxes tab'} · tempo ${b.tempo}</div>`;}
   if(b.t==='sets'){const sg=suggestFor(b.name,b.rxObj,phaseFor(b.week||programWeek(),b.dow==null?new Date().getDay():b.dow).key);const last=lastFor(b.name);
     return `<div class="pl"><span>${b.rxObj.sets} sets × ${b.rxObj.reps}</span><span>${sg&&sg.lb!==''?sg.lb+' lb':sg?'set it':'—'}</span></div>
       <div class="hint">${sg?sg.why:'no history yet — pick a weight you can hit every rep clean'}${last?` · last ${last.lb}×${last.reps} on ${fmtD(last.date)}`:''}</div>`;}
@@ -805,7 +826,7 @@ const Wiz={
    if(dateISO)this.res.editDate=dateISO;
    $('wiz').classList.add('on');this.render();},
  blank(){const res={done:{},sets:{},logs:{},circ:{},cap:{},rpe_:{},readiness:{},contrast:{}};
-   for(const b of this.plan.blocks){if(b.t==='primary'){const rx=b.rxObj,w=wtFromMax(MAXES[b.lift]?.working_max,rx.pct);
+   for(const b of this.plan.blocks){if(b.t==='primary'){const rx=b.rxObj,w=loadFor(b.lift,rx);
      res.sets[b.key]=Array.from({length:rx.sets},()=>({reps:rx.reps,lb:w||'',done:false}));if(b.contrast)res.contrast[b.key]=Array.from({length:rx.sets},()=>b.contrast.map(()=>false));}
      if(b.t==='heavy5')res.sets[b.key]=[{reps:5,lb:'',done:false}];
      if(b.t==='sets'){const sg=suggestFor(b.name,b.rxObj,this.plan.phase.key);res.sets[b.key]=Array.from({length:b.rxObj.sets},()=>({reps:b.rxObj.reps,lb:sg&&sg.lb!==''?sg.lb:'',done:false}));}
@@ -871,7 +892,7 @@ const Wiz={
    if(b.html)html+=b.html.startsWith('<span')||b.html.startsWith('<div')?`<div class="rxtext">${b.html}</div>`:b.html;
    if(b.t==='primary'||b.t==='heavy5'||b.t==='sets'){
      if(b.t==='primary'){const mx=MAXES[b.lift]?.working_max;
-       html+=mx?`<div class="target wm-edit" onclick="Wiz.editMax('${b.lift}')">Working weight: <b>${wtFromMax(mx,b.rxObj.pct)} lb</b> &nbsp;·&nbsp; ${b.rxObj.pct}% of ${Math.round(mx)}<small>Tap to update this max</small></div>`
+       html+=mx?`<div class="target wm-edit" onclick="Wiz.editMax('${b.lift}')">Working weight: <b>${loadFor(b.lift,b.rxObj,mx)} lb</b> &nbsp;·&nbsp; ${b.rxObj.capLb?'capped at '+b.rxObj.capLb+' lb (back)':b.rxObj.pct+'% of '+Math.round(mx)}<small>Tap to update this max</small></div>`
          :`<div class="target wm-edit" onclick="Wiz.editMax('${b.lift}')">No max for ${LIFTNAME[b.lift]} yet — <b style="font-size:15px">tap to set one</b><small>Percentages fill in once it's set</small></div>`;}
      if(b.t==='sets'){html+=`<div class="subhead">Rx <span class="tempo">${b.rx}</span></div>`;const sg=suggestFor(swapName||b.name,b.rxObj,this.plan.phase.key);if(sg)html+=`<div class="sugg">Suggested: <b>${sg.lb===''?'set it':sg.lb+' lb'}</b> · ${sg.why}</div>`;}
      const last=lastFor(swapName||b.name);
@@ -923,7 +944,7 @@ const Wiz={
  async editMax(lift){this.capture();const cur=MAXES[lift]?.working_max;const v=+prompt(`${LIFTNAME[lift]} — working max (1RM, lb):`,cur?Math.round(cur):'');if(!v)return;
    try{await api('/lift_maxes?lift=eq.'+lift,{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({lift,working_max:v,method:'manual',updated_at:new Date().toISOString()})});
      MAXES[lift]={...(MAXES[lift]||{}),lift,working_max:v,method:'manual',updated_at:new Date().toISOString()};
-     const b=this.plan.blocks[this.i];if(b&&b.t==='primary'&&b.lift===lift){const w=wtFromMax(v,b.rxObj.pct);this.res.sets[b.key].forEach(s=>{if(!s.done)s.lb=w;});}
+     const b=this.plan.blocks[this.i];if(b&&b.t==='primary'&&b.lift===lift){const w=loadFor(lift,b.rxObj,v);this.res.sets[b.key].forEach(s=>{if(!s.done)s.lb=w;});}
      toast('Max updated — weights recalculated');this.render();}catch(e){toast('Could not save max');}},
  addSet(key){this.capture();const a=this.res.sets[key],l=a[a.length-1]||{reps:3,lb:''};a.push({reps:l.reps,lb:l.lb,done:false});this.render();},
  rmSet(key){this.capture();const a=this.res.sets[key];if(a.length>1){a.pop();this.render();}},
@@ -1030,7 +1051,7 @@ function renderProg(){
     const hist=[];for(const s of SESS){for(const key in (s.blocks||{})){const b=s.blocks[key];if(b&&b.name===n&&Array.isArray(b.sets)){const done=b.sets.filter(x=>+x.lb>0&&(x.done||true));if(!done.length)continue;
       const top=done.reduce((a,x)=>(e1rm(+x.lb,+x.reps)>e1rm(+a.lb,+a.reps)?x:a));hist.push({d:s.session_date,lb:+top.lb,reps:+top.reps,e:e1rm(+top.lb,+top.reps)});}}}
     const recent=hist.slice(-6);const fixed=m&&m.method==='manual';
-    return `<div class="maxrow"><div class="mn">${n}<small>${m?((fixed?'entered — fixed until you change it':'auto-updating')+' · '+fmtD(m.updated_at.slice(0,10))):d}</small></div><div class="mv${m?'':' empty'}">${m?Math.round(m.working_max)+' lb':'not set'}</div></div>`+goalHtml(k,m)+
+    return `<div class="maxrow"><div class="mn">${n}<small>${m?((fixed?'entered — fixed until you change it':'auto-updating')+' · '+fmtD(m.updated_at.slice(0,10))):d}</small></div><div class="mv${m?'':' empty'}">${m?Math.round(m.working_max)+' lb':'not set'}</div></div>`+goalHtml(k,m)+(BAR_CAP[k]?`<div class="goalrow"><div class="gl"><span>🛑 Bar cap <b>${BAR_CAP[k]} lb</b> · back</span><span>${m&&m.working_max*0.8>BAR_CAP[k]?'workouts above it switch to reps/tempo':'never loads past it'}</span></div></div>`:'')+
       (recent.length?`<div style="margin:-6px 0 12px">${svgChart(recent.map(x=>x.e),'#B8891F')}<div class="lastline">${recent.map(x=>`<b>${x.lb}×${x.reps}</b> <span style="color:var(--faint)">${fmtD(x.d)}</span>`).join(' &nbsp;·&nbsp; ')}</div></div>`:'');}).join('');
 }
 async function saveMaxManual(){const lift=$('mxLift').value,v=+$('mxVal').value;if(!v){toast('Enter a value');return;}
