@@ -738,7 +738,8 @@ function calDetailHtml(iso,logged){
           <button class="ghost" style="flex:1;padding:9px;color:var(--red);border-color:rgba(198,80,63,.3)" onclick="delSession(${s.id})">Delete</button></div></div>`;});
     return h;}
   const pd=programDay(iso);
-  if(pd){const plan=buildDay(pd.week,pd.dow);let L2=65;
+  const plan0=pd?buildDay(pd.week,pd.dow):null;   // open days (e.g. retest Fri/Sat) have no plan: fall through to history / rest day
+  if(pd&&plan0){const plan=plan0;let L2=65;
     return `<div class="card"><div class="eyebrow">${label} · Week ${pd.week} · ${plan.phase.name}</div><h2 style="margin-top:4px">${plan.focus}</h2>
       ${previewHtml(plan)}
       <button class="primary" style="margin-top:14px" onclick="Wiz.open(${pd.dow},${pd.week},'${iso}')">${iso<localISO(new Date())?'Log this session':'Start session'}</button></div>`;}
