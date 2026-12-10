@@ -572,7 +572,7 @@ const FIN2={
 function fin2For(week,slot,lift){const k=Math.floor(((week-1)*3+slot)/2),a=LOWER_LIFT[lift]?FIN2.lower:FIN2.upper;return a[k%a.length];}
 // ---- accessory load engine: RIR-based autoregulation (Helms 2016/2018, Graham & Cleather 2019) with APRE reps fallback (Mann 2010) ----
 const LOWER=/deadlift|squat|lunge|nordic|ham/i;
-const BW_ONLY=/pull-up|nordic|ham curl|face pull/i;           // load = added weight, e1RM math not valid → reps rule only
+const BW_ONLY=/pull-up|nordic|ham curl|face pull|functional isometric/i;           // load = added weight, e1RM math not valid → reps rule only
 const RIR_T={eccentric:2,isometric:2,concentric:3,peak:3,deload:4};  // target reps-in-reserve for accessories by triphasic block
 const RPE_OPTS=[6,6.5,7,7.5,8,8.5,9,9.5,10];
 const pctAt=(reps,rir)=>1/(1+(reps+rir)/30);                    // Epley inverted: %1RM at (reps, reps-in-reserve)
@@ -651,9 +651,9 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
   if(D.primary&&!isPeak&&!isDeload&&!isRetest){
     const acc={belt_squat:[['Romanian Deadlift','3×8 @ RPE 7',VID.rdl],['Walking Lunge','3×10/leg',VID.lunge]],
       trap_bar:[['Belt Squat (secondary)','3×8 @ RPE 7',VID.belt_squat],['Nordic / Ham Curl','3×8',VID.nordic]],
-      press:gen>=2?[['Weighted Pull-Up','4×6',VID.pullup],['Close-Grip Bench Press','3×8',yts('close grip bench press')],['Overhead Triceps Extension','3×12 · superset 15 face pulls',yts('overhead triceps extension')]]
+      press:gen>=2?[['Weighted Pull-Up','4×6',VID.pullup],['Pin Press (sticking height)','4×3 · pins set where the bar stalls, just above head height; press to lockout',yts('pin press overhead'),['press',75]],['Overhead Triceps Extension','3×12 · superset 15 face pulls',yts('overhead triceps extension')]]
         :[['Weighted Pull-Up','4×6',VID.pullup],['DB Incline Press','3×10',VID.incdb],['Curl + Face Pull','3×12 ea',yts('face pull')]],
-      bench:gen>=2?[['Paused Strict Press','4×5 · 1-sec pause on the collarbone',VID.press,['press',70]],['Bent-Over Row','4×8',VID.row],['Barbell Curl','3×10',yts('barbell curl')]]
+      bench:gen>=2?[['Functional Isometric Press','4×6 sec · bar on pins a few inches below the sticking point, press up into a second set of pins at sticking height, push all-out',VID.press],['Bent-Over Row','4×8',VID.row],['Barbell Curl','3×10',yts('barbell curl')]]
         :[['Bent-Over Row','4×8',VID.row],['DB Shoulder Press','3×10',yts('dumbbell shoulder press')]]}[D.primary];
     acc.forEach(([n,r,u,seed],i)=>{const m=r.match(/(\d+)×(\d+)/);const sl=seed?wtFromMax(MAXES[seed[0]]?.working_max,seed[1]):null;
       blocks.push({t:'sets',key:'acc'+i,cat:'Strength · Accessory',name:n,rx:r,vid:u,week,dow,rxObj:{sets:m?+m[1]:3,reps:m?+m[2]:8,seedLb:sl,seedWhy:seed?`starting point: ${seed[1]}% of your ${LIFTNAME[seed[0]]} max — adjust, log RPE, and the engine takes over next time`:null}});});
