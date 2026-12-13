@@ -1,7 +1,7 @@
 {
-  "name": "Raya Lift",
-  "short_name": "Raya Lift",
-  "description": "HAMR-Triphasic strength tracker",
+  "name": "Raya Home",
+  "short_name": "Raya Home",
+  "description": "Raya Home - Lift (Budget and Research coming)",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",

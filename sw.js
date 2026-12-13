@@ -1,9 +1,9 @@
-const CACHE='rayalift-v20';
+const CACHE='rayahome-v21';   // Raya Home (was rayalift-v20). Same behaviour as before: network first, cache for offline.
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
-  // never cache API calls
+  // never cache database or sign-in calls
   if(url.hostname.endsWith('supabase.co')){return;}
   e.respondWith(
     fetch(e.request).then(r=>{

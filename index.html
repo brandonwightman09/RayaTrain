@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Raya Lift</title>
+<title>Raya Home</title>
 <meta name="theme-color" content="#F5F3EE">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Raya Lift">
+<meta name="apple-mobile-web-app-title" content="Raya Home">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23F5F3EE'/%3E%3Crect x='38' y='82' width='104' height='16' rx='3' fill='%23B8891F'/%3E%3Crect x='30' y='66' width='16' height='48' rx='3' fill='%23B8891F'/%3E%3Crect x='134' y='66' width='16' height='48' rx='3' fill='%23B8891F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -266,11 +266,52 @@ nav button.on{color:var(--gold)}
 .goalrow .gl b{color:var(--gold);font-weight:700}
 .goalrow .gbar{height:7px;border-radius:4px;background:var(--border);overflow:hidden}
 .goalrow .gbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+
+/* ---- Raya Home shell (RAYAHOME_1_1213) ---- */
+[hidden]{display:none!important}
+.rh-screen{min-height:100vh;padding:calc(env(safe-area-inset-top) + 18px) 20px 40px;max-width:560px;margin:0 auto}
+.rh-mark{font-family:'Barlow Condensed';font-size:30px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.rh-mark span{color:var(--gold)}
+.rh-auth{padding-top:18vh;text-align:center}
+.rh-auth p{color:var(--muted);font-size:14px;margin:8px 0 22px}
+.rh-auth input{display:block;width:100%;margin:0 0 10px;padding:14px;border-radius:12px;border:1px solid var(--border2);background:var(--field);color:var(--text);font-size:16px;font-family:'Inter'}
+.rh-auth button{width:100%;padding:14px;border-radius:12px;border:none;background:var(--gold);color:#fff;font-size:16px;font-weight:600;font-family:'Inter';cursor:pointer;margin-top:4px}
+.rh-auth button:disabled{opacity:.6}
+.rh-msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--muted)}
+.rh-msg.err{color:var(--red)}
+.rh-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.rh-who{font-size:12px;color:var(--muted)}
+.rh-who a{color:var(--muted);text-decoration:underline;cursor:pointer;margin-left:8px}
+.rh-tile{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:12px;font-family:'Inter';color:var(--text);cursor:pointer}
+.rh-tile b{display:block;font-family:'Barlow Condensed';font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.rh-tile small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.rh-tile.live{border-color:var(--gold)}
+.rh-tile.live b{color:var(--gold)}
+.rh-tile.off{opacity:.45;cursor:default}
+.rh-tile .rh-draft{color:var(--gold);font-weight:600}
+.rh-back{background:none;border:none;color:var(--muted);font-family:'Inter';font-size:20px;line-height:1;padding:0 8px 0 0;cursor:pointer;vertical-align:1px}
+.rh-build{font-size:11px;color:var(--faint);text-align:center;margin-top:28px}
 </style>
 </head>
 <body>
+<div id="rhAuth" class="rh-screen rh-auth" hidden>
+  <div class="rh-mark">RAYA <span>HOME</span></div>
+  <p>Sign in with your Raya Book username and password.</p>
+  <input id="rhUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="username">
+  <input id="rhPass" type="password" autocomplete="current-password" placeholder="password">
+  <button id="rhGo">Sign in</button>
+  <div class="rh-msg" id="rhMsg"></div>
+</div>
+<div id="rhHome" class="rh-screen" hidden>
+  <div class="rh-top"><div class="rh-mark">RAYA <span>HOME</span></div><div class="rh-who"><span id="rhWho"></span><a id="rhOut">Sign out</a></div></div>
+  <button class="rh-tile live" id="rhLift" data-section="lift"><b>Lift</b><small id="rhLiftSub">Today's workout, calendar, maxes, stats</small></button>
+  <div class="rh-tile off" data-section="budget"><b>Budget</b><small>Coming after the bank link</small></div>
+  <div class="rh-tile off" data-section="research"><b>Research</b><small>Coming</small></div>
+  <div class="rh-build">Raya Home · home-1.0 · 2026-12-13 · lift = RayaLift v20</div>
+</div>
+<div id="liftApp" hidden>
 <header>
-  <div class="wordmark">RAYA <span>LIFT</span></div>
+  <div class="wordmark"><button class="rh-back" id="rhBack" aria-label="Home">&#8249;</button>RAYA <span>LIFT</span></div>
   <div id="dateline">—</div>
 </header>
 <div id="calstrip"></div>
@@ -363,12 +404,14 @@ nav button.on{color:var(--gold)}
 </nav>
 <div id="toast">Saved</div>
 <div id="prtoast">PR!</div>
+</div><!-- /liftApp -->
 
+<script src="supabase-2.120.0.js"></script>
 <script>
 const SB='https://zuijmbyrwzixnhcaqgpl.supabase.co/rest/v1';
 const KEY='sb_publishable_64yRp9qL6lES2TGOItXeEg_UFtWQfJ2';
-const H={'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'};
-const api=async(path,opt={})=>{const r=await fetch(SB+path,{...opt,headers:{...H,...(opt.headers||{})}});
+const H={'apikey':KEY,'Content-Type':'application/json'};  // Raya Home: Authorization = signed-in user's token, set by RH.auth()
+const api=async(path,opt={})=>{await RH.auth();const r=await fetch(SB+path,{...opt,headers:{...H,...(opt.headers||{})}});
   if(!r.ok){toast('Sync error');throw new Error(await r.text())}const t=await r.text();return t?JSON.parse(t):null;};
 
 const yts=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -1176,7 +1219,7 @@ function safeReload(){return STATE&&!$('wiz').classList.contains('on')&&!$('trun
 // Rows arrive in lift_health_daily from the iPhone Shortcut via the lift-health-ingest function.
 let HEALTH=[];
 const Recovery={
- async fetch(){try{const r=await fetch(SB+'/lift_health_daily?order=day.desc&limit=60',{headers:H});HEALTH=r.ok?await r.json():[];}catch(e){HEALTH=[];}},
+ async fetch(){try{await RH.auth();const r=await fetch(SB+'/lift_health_daily?order=day.desc&limit=60',{headers:H});HEALTH=r.ok?await r.json():[];}catch(e){HEALTH=[];}},
  hm(m){if(m==null)return '—';return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';},
  stats(a){const v=a.filter(x=>x!=null&&isFinite(x)).map(Number);if(!v.length)return null;
    const m=v.reduce((x,y)=>x+y,0)/v.length,sd=Math.sqrt(v.reduce((x,y)=>x+(y-m)**2,0)/v.length);return {m,sd,n:v.length};},
@@ -1224,7 +1267,59 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&safeReload())load();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&safeReload())load();});
 
-load().catch(e=>{console.log('load failed',e);}).then(()=>{try{const d=Draft.get();if(d&&!d.closed&&!Wiz.active&&Date.now()-(d.savedAt||0)<12*36e5)Wiz.resume();}catch(e){console.log('resume failed',e);}});
+function liftBoot(){return load().catch(e=>{console.log('load failed',e);}).then(()=>{try{const d=Draft.get();if(d&&!d.closed&&!Wiz.active&&Date.now()-(d.savedAt||0)<12*36e5)Wiz.resume();}catch(e){console.log('resume failed',e);}});}  // Raya Home: called by RH after sign-in
+</script>
+<script>
+// ---- Raya Home shell (RAYAHOME_1_1213): sign-in, Home screen, opens Lift ----------------------
+// Sign-in copied from Raya Book: username + password, username -> <username>@raya-hq.com. No sign-up.
+const RH=(function(){
+  const STORE='rh-auth-v1';                       // where the sign-in is kept on this phone
+  const USER_DOMAIN='@raya-hq.com';               // same username scheme as Raya Book
+  const sb=supabase.createClient('https://zuijmbyrwzixnhcaqgpl.supabase.co',KEY,
+    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:STORE}});
+  const el=id=>document.getElementById(id);
+  let booted=false,who='';
+  const stored=()=>{try{return !!localStorage.getItem(STORE);}catch(e){return false;}};
+  function show(which){['rhAuth','rhHome','liftApp'].forEach(id=>el(id).hidden=(id!==which));window.scrollTo(0,0);}
+  function freshDraft(){try{const d=Draft.get();return d&&!d.closed&&Date.now()-(d.savedAt||0)<12*36e5?d:null;}catch(e){return null;}}
+  function home(){
+    const d=freshDraft();
+    el('rhLiftSub').innerHTML=d?'<span class="rh-draft">Session in progress · '+(d.title||'Workout')+' · tap to resume</span>':"Today's workout, calendar, maxes, stats";
+    el('rhWho').textContent=who;show('rhHome');}
+  function lift(){show('liftApp');if(!booted){booted=true;liftBoot();}else if(safeReload())load();}
+  // Every Lift database call comes through here: put the signed-in user's token on it.
+  async function auth(){
+    let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
+    if(s){H.Authorization='Bearer '+s.access_token;return;}
+    if(!stored()&&!(Wiz&&Wiz.active)){delete H.Authorization;authScreen('Signed out. Please sign in again.');}
+    throw new Error('not signed in');               // RayaLift shows its usual "Sync error"; the draft stays on the phone
+  }
+  function authScreen(msg){
+    el('rhMsg').textContent=msg||'';el('rhMsg').className='rh-msg';el('rhGo').disabled=false;show('rhAuth');}
+  async function signIn(){
+    const raw=el('rhUser').value.trim().toLowerCase(),p=el('rhPass').value,out=el('rhMsg');
+    const email=raw.includes('@')?raw:raw.replace(/[^a-z0-9_.-]/g,'')+USER_DOMAIN;
+    if(!raw||!p){out.className='rh-msg err';out.textContent='Enter your username and password.';return;}
+    el('rhGo').disabled=true;out.className='rh-msg';out.textContent='Signing in…';
+    const {data,error}=await sb.auth.signInWithPassword({email,password:p});
+    if(error){out.className='rh-msg err';out.textContent=/invalid login/i.test(error.message)?'Wrong username or password.':error.message;el('rhGo').disabled=false;return;}
+    el('rhPass').value='';enter(data.session);}
+  function enter(s){
+    if(s){H.Authorization='Bearer '+s.access_token;who=((s.user&&s.user.email)||'').replace(USER_DOMAIN,'');}
+    if(freshDraft())lift();else home();}         // an unfinished workout opens straight into Lift, as RayaLift did
+  async function start(){
+    el('rhGo').onclick=signIn;el('rhPass').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
+    el('rhLift').onclick=lift;el('rhBack').onclick=home;
+    el('rhOut').onclick=async()=>{if(!confirm('Sign out of Raya Home on this phone?'))return;await sb.auth.signOut().catch(()=>{});
+      try{localStorage.removeItem(STORE);}catch(e){}delete H.Authorization;booted=false;STATE=null;authScreen('Signed out.');};
+    sb.auth.onAuthStateChange((ev,s)=>{if(s)H.Authorization='Bearer '+s.access_token;});
+    let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
+    if(s)return enter(s);
+    if(stored())return enter(null);               // signed in before but no signal right now: still open the app + the saved workout
+    authScreen('');}
+  return {auth,home,lift,start,sb};
+})();
+RH.start();
 </script>
 </body>
 </html>
