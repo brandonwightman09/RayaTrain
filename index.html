@@ -651,11 +651,27 @@ const CONDITION={
  tue:{name:'Lactate Threshold',rx:'4–5 × 3:00 @ 88–92% max HR / 2:00 easy. Even splits.',mod:'Echo bike'},
  thu:{name:'Weighted Incline Walk',rx:'30–45 min @ 10–15% grade, vest, Zone 2 (nose-breathing).',mod:'Weighted incline walk'}};
 
+// ENGINES 12/15 (gen 3): Tue = VO2max, Thu = lactate threshold, Sat = long slow run (aerobic base). Sprint/power + glycolytic work stays in the lift-day finishers.
+// Work minutes build wk 1-8; wk 8 Tue repeats wk 2's 4x4 as the progress check; wk 9 (peak) and 10 (retest) back off.
+// Day before a lower lift = bike only; day before an upper lift = run allowed from wk 4. Long run grows <=10% a week (Frandsen 2025).
+const VO2=[[4,3,3],[4,4,3],[5,3,2.5],[6,3,2.5],[8,2,2],[4,5,3],[5,4,3],[4,4,3],[3,3,3],[2,4,3]];        // rounds, hard min, easy min
+const THR=[[2,8,2],[4,5,1],[3,8,2],[2,12,2],[5,5,1],[3,9,2],[3,10,2],[2,15,3],[2,8,2],[1,15,0]];
+const LSD=[[30,10],[30,15],[33,12],[36,14],[39,11],[42,13],[46,14],[50,10],[35,0],[30,0]];                // run min, then brisk-walk min
+const mmss=m=>`${Math.floor(m)}:${String(Math.round(m%1*60)).padStart(2,'0')}`;
+function engineFor(slot,week){const i=Math.min(Math.max(week,1),10)-1;
+  if(slot==='sat'){const [r,w]=LSD[i];return {name:'Long Slow Run',mod:'Run',rx:`${r} min easy run${w?`, then ${w} min brisk walk`:''}.\nEasy = full sentences the whole way. Slower than you want to go.\nNot running lately? Run 4 min / walk 1 min for the ${r}.\nShins, knees or Achilles complaining: do the same minutes on the bike.\n\nShort on time: 20 min still counts.\nLog: minutes and distance.`};}
+  const nextLower=week<10&&LOWER_LIFT[liftFor(week,slot==='tue'?1:2)],run=!nextLower&&week>=4&&week<9;
+  const where=run?'Bike or run, your pick.':nextLower?'Stay on the bike: legs lift tomorrow.':'Bike.';
+  const [n,h,e]=(slot==='tue'?VO2:THR)[i];
+  const set=n>1?`${n} rounds: ${mmss(h)} ${slot==='tue'?'hard':'steady-hard'} / ${mmss(e)} easy.`:`${h} min steady-hard, one piece.`;
+  if(slot==='tue')return {name:`VO2max ${n}×${h} min`,mod:'Echo bike',rx:`5 min easy warm-up.\n${set}\n${where}\nHard = 9 out of 10, only a few words by the end of each round (about 90–95% max HR). Same pace every round.${week===8?'\nPROGRESS CHECK: same workout as week 2. Beat those cals per round.':week>=9?'\nLighter on purpose this week.':''}\n\nShort on time: do half the rounds.\nLog: cals per hard round.`};
+  return {name:'Lactate Threshold',mod:'Echo bike',rx:`5 min easy warm-up.\n${set}\n${where}\nSteady-hard = 7 out of 10, short phrases only (about 85–90% max HR). You should finish knowing you had one more round.${week>=9?'\nLighter on purpose this week.':''}\nLegs dead or slept badly: make it 30 min easy instead.\n\nShort on time: do half.\nLog: total cals and average HR.`};}
+
 // PEAK 11/23: explosive moves done straight after each heavy set (French contrast)
 const CONTRAST={belt_squat:[['Box Jump',3],['Broad Jump',3],['20m Sprint',1]],trap_bar:[['KB Swing',5],['Vertical Jump',3]],
   press:[['Explosive Push-Up',3],['Med-Ball Chest Throw',5]],bench:[['Plyo Push-Up',3],['Med-Ball Slam',5]]};
 const ctrText=L=>(CONTRAST[L]||[]).map(([n,r])=>n+' ×'+r).join(' → ');
-function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
+function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||3);
   const ph=phaseFor(week,dow);const isPeak=ph.key==='peak',isDeload=ph.key==='deload',isRetest=ph.key==='retest';
   let D;
   if(legacy){D={1:{focus:'Lower Strength',primary:'belt_squat',hip:true},
@@ -669,14 +685,14 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
     D=P?{focus:`Retest — ${LIFTNAME[P[0]]} + ${LIFTNAME[P[1]]}`,primary:P[0],primary2:P[1],hip:true,iron:true}:({2:{focus:'Conditioning',cond:'tue'},4:{focus:'Conditioning',cond:'thu',iron:true}}[dow]||null);}
   else{const slot={1:0,3:1,5:2}[dow];
     if(slot!==undefined){const L=liftFor(week,slot);D={focus:(LOWER_LIFT[L]?'Lower':'Upper')+' Strength',primary:L,hip:!!LOWER_LIFT[L],iron:!LOWER_LIFT[L]};}
-    else D={2:{focus:'Conditioning',cond:'tue'},4:{focus:'Conditioning',cond:'thu',iron:true},
-      6:{focus:'Finisher + Reset',optional:true,reset:true,fin:'sat',run:true},0:null}[dow];}
+    else D={2:{focus:gen>=3?'VO2max Engine':'Conditioning',cond:'tue'},4:{focus:gen>=3?'Threshold Engine':'Conditioning',cond:'thu',iron:true},
+      6:gen>=3?{focus:'Long Run + Reset',cond:'sat',reset:true}:{focus:'Finisher + Reset',optional:true,reset:true,fin:'sat',run:true},0:null}[dow];}
   if(!D)return null;
   const blocks=[];
   if(D.reset)blocks.push({t:'circuit',key:'reset',cat:'Rehab · Full-Body Reset',name:'Squat U Full-Body Reset',rx:'5 movements · ~10 min',
     html:`<span class="ct">Mobility with a control component — move through the range, don't just hang in it</span><div style="margin-top:6px"><a class="vb" target="_blank" rel="noopener" href="${VID_RESET}">Follow-along (Squat University)</a></div>`,
     items:RESET.map(([n,r,u])=>[n,`<b>${r}</b>`,u])});
-  if(!D.reset)
+  if(!D.reset&&!(gen>=3&&D.cond))
   blocks.push({t:'circuit',key:'activation',cat:'Prep',name:'CS Activation',rx:'6 movements ×8',
     html:`<span class="ct">Eye → knee level · 2-2-2-2 tempo</span><div style="margin-top:6px"><a class="vb" target="_blank" rel="noopener" href="${VID_ACT}">Follow-along</a></div>`,
     items:CS_ACT.map(([n,b])=>[n,`<b>8</b> · ${b} band`,VID_ACT])});
@@ -703,12 +719,13 @@ function buildDay(week,dow,legacy,gen){gen=legacy?1:(gen||2);
   }
   if((D.primary&&!isDeload&&!isPeak&&!isRetest)||D.fin){const f=(gen>=2&&D.primary)?fin2For(week,{1:0,3:1,5:2}[dow],D.primary):finFor(D.fin||{1:'mon',3:'wed',5:'fri'}[dow],week);
     if(f)blocks.push({t:'cap',key:'finish',cat:f.bm?'Capacity · Benchmark':'Capacity',name:f.name+' Finisher',rx:'for time',fin:f,html:`<div class="rxtext" style="margin:0 0 4px">${f.rx}</div>`});}
-  if(D.cond){const c=CONDITION[D.cond];
+  if(D.cond){const c=gen>=3?engineFor(D.cond,week):CONDITION[D.cond];
     blocks.push({t:'cond',key:'cond',cat:'Conditioning',name:c.name,swap:'conditioning',mod:c.mod,rx:'log result',html:`<div class="rxtext" style="margin:0 0 8px">${c.rx}</div>`});}
   if(D.run)blocks.push({t:'cond',key:'run',cat:'Conditioning · Run'+(D.optional?' (optional)':''),name:'Run',swap:'conditioning',mod:'Run',rx:'log result',html:`<div class="rxtext" style="margin:0 0 8px">${D.optional?'If you want it: 3–4 miles easy. Skip it if the week was heavy — this day is about walking in Monday fresh.':'3–4 miles moderate, OR 6×400m if legs are fresh.'}</div>`});
-  if(D.iron)blocks.push({t:'circuit',key:'iron',cat:'Shoulder',name:'Iron Scap',rx:'7 movements · after',
+  if(D.iron&&!(gen>=3&&D.cond))blocks.push({t:'circuit',key:'iron',cat:'Shoulder',name:'Iron Scap',rx:'7 movements · after',
     html:`<span class="ct">Controlled tempo · ATYT fast</span><div style="margin-top:6px"><a class="vb" target="_blank" rel="noopener" href="${VID_IRON}">Protocol demo</a></div>`,
     items:IRON.map(([n,r])=>[n,`<b>${r}</b>`,VID_IRON])});
+  if(gen>=3&&D.cond==='sat')blocks.push(blocks.shift());   // run first, reset after
   return {focus:D.focus,dow,week,phase:ph,blocks,hasStrength:!!D.primary,optional:!!D.optional,legacy:!!legacy,gen};
 }
 function peakHtml(lift){const c={belt_squat:'Belt Squat 3×2 @85% → Box Jump ×3 → Broad Jump ×3 → 20m sprint · 4 rounds',
@@ -847,7 +864,7 @@ function blockDetail(b){
   if(b.t==='circuit')return b.items.map(([n,r])=>`<div class="pl"><span>${n}</span><span>${r}</span></div>`).join('');
   if(b.t==='cap'){const f=b.fin,lc=lastCap(b.name);const rows=f.moves.map((m,j)=>`<div class="pl"><span>${m.n}</span><span>${m.unit||m.reps}${lc&&lc.cap.lb&&+lc.cap.lb[j]?` @ ${lc.cap.lb[j]} lb`:''}</span></div>`).join('');
     return `<div class="pl"><b>${f.rounds>1?f.rounds+' rounds':'1 round, for time'}</b><span></span></div>${rows}<div class="hint">${lc?`Last: <b>${fmtT(lc.cap.time_sec)}</b> · ${fmtN(lc.cap.load_lb||0)} lb moved · ${fmtD(lc.date)}`:'First time — log time + loads to set the mark'}</div>`;}
-  if(b.t==='cond'){const lc=lastCond(b.name);return `<div>${(b.html||'').replace(/<[^>]+>/g,'')}</div><div class="hint">${lc?`Last: <b>${lc.log}</b>${lc.mod?' · '+lc.mod:''} · ${fmtD(lc.date)}`:'No result logged yet'}</div>`;}
+  if(b.t==='cond'){const lc=lastCond(b.name);return `<div style="white-space:pre-line">${(b.html||'').replace(/<[^>]+>/g,'')}</div><div class="hint">${lc?`Last: <b>${lc.log}</b>${lc.mod?' · '+lc.mod:''} · ${fmtD(lc.date)}`:'No result logged yet'}</div>`;}
   return '';}
 function previewHtml(plan){let L=65,h='';
   for(const b of plan.blocks){const det=blockDetail(b);
@@ -888,7 +905,7 @@ const Wiz={
  captureExtra(){const n=$('in-rdynote');if(n)this.res.readiness.note=n.value||'';
    const r=$('in-rpe'),t=$('in-notes'),dt=$('in-date');if(r)this.res.rpe=+r.value||null;if(t)this.res.notes=t.value||null;if(dt&&dt.value)this.res.editDate=dt.value;},
  openEdit(id){const s=SESS.find(x=>x.id===id);if(!s)return;
-   const lay=s.blocks&&s.blocks._layout;this.plan=buildDay(s.program_week||programWeek(),s.day_dow,!(lay==='rot'||lay==='rot2'),lay==='rot2'?2:1);if(!this.plan)return;
+   const lay=s.blocks&&s.blocks._layout;this.plan=buildDay(s.program_week||programWeek(),s.day_dow,!(lay==='rot'||lay==='rot2'||lay==='rot3'),lay==='rot3'?3:lay==='rot2'?2:1);if(!this.plan)return;
    this.i=0;this.active=true;this.saving=false;this.editId=id;this.readyDone=true;this.startISO=s.session_date;this.t0=Date.now()-((s.duration_min||0)*60000);
    this.res={done:{},sets:{},logs:{},circ:{},cap:{},rpe_:{},contrast:{},readiness:s.readiness||{},rpe:s.rpe,notes:s.notes,editDate:s.session_date,swapName:{}};
    const bl=s.blocks||{};
@@ -1016,7 +1033,7 @@ const Wiz={
      if(c.time_sec||load){const lc=lastCap(b.name);const dt=lc&&lc.cap.time_sec&&c.time_sec?c.time_sec-lc.cap.time_sec:null;
        capLines.push(`${b.name}: <b>${fmtT(c.time_sec)}</b> · ${fmtN(load)} lb${dt!==null?` <span style="color:var(${dt<=0?'--green':'--red'})">(${dt<=0?'−':'+'}${fmtT(Math.abs(dt))} vs last)</span>`:''}`);}}}
    vol+=capLoad;
-   const blocksLog={_layout:p.legacy?'legacy':(p.gen===1?'rot':'rot2')};for(const b of p.blocks)blocksLog[b.key]={name:(r.swapName&&r.swapName[b.key])||b.name,cap:b.t==='cap'?(r.cap[b.key]||null):undefined,rpe:b.t==='sets'?(r.rpe_[b.key]||null):undefined,
+   const blocksLog={_layout:p.legacy?'legacy':(p.gen===1?'rot':p.gen===2?'rot2':'rot3')};for(const b of p.blocks)blocksLog[b.key]={name:(r.swapName&&r.swapName[b.key])||b.name,cap:b.t==='cap'?(r.cap[b.key]||null):undefined,rpe:b.t==='sets'?(r.rpe_[b.key]||null):undefined,
      done:b.t==='circuit'?(r.circ[b.key]||[]).every(Boolean):(b.t==='sets'?(r.sets[b.key]||[]).some(s=>s.done):!!r.done[b.key]),
      sets:r.sets[b.key]||null,circ:r.circ[b.key]||null,contrast:b.contrast?(((r.contrast||{})[b.key])||[]).slice(0,(r.sets[b.key]||[]).length):undefined,log:r.logs[b.key]||null,mod:r['mod_'+b.key]||null};
    const payload={session_date:chosenDate,program_week:p.week,day_dow:p.dow,title:p.focus,phase:p.phase.key,blocks:blocksLog,volume_lb:vol,reps,duration_min:dur,rpe:r.rpe,notes:r.notes,readiness:(r.readiness&&Object.keys(r.readiness).length)?r.readiness:null};
