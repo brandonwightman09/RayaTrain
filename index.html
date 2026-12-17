@@ -292,6 +292,80 @@ nav button.on{color:var(--gold)}
 .rh-tile .rh-draft{color:var(--gold);font-weight:600}
 .rh-back{background:none;border:none;color:var(--muted);font-family:'Inter';font-size:20px;line-height:1;padding:0 8px 0 0;cursor:pointer;vertical-align:1px}
 .rh-build{font-size:11px;color:var(--faint);text-align:center;margin-top:28px}
+
+/* ---- Raya Home: Research section (RESEARCHTAB_1217). All database text goes in with textContent. ---- */
+#resApp{max-width:1200px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px 40px;overflow-wrap:anywhere}
+.rs-top{display:flex;align-items:center;gap:4px;margin-bottom:16px}
+.rs-top .rh-mark{font-size:26px;font-weight:700;font-family:'Barlow Condensed',system-ui,sans-serif}
+.rh-back.rs-back{min-width:44px;min-height:44px;font-size:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}
+.rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rs-q{display:block;width:100%;padding:15px 16px;border-radius:14px;border:1.5px solid var(--border2);background:var(--field);color:var(--text);font-size:18px;font-family:'Inter',system-ui,sans-serif;min-height:54px}
+.rs-q:focus{outline:none;border-color:var(--gold)}
+#resApp :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rs-chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.rs-chiprow .rs-lbl{width:100%;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rs-chip{min-height:44px;padding:8px 13px;border-radius:99px;border:1px solid var(--border2);background:var(--surface);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;cursor:pointer}
+.rs-chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.rs-chip .n{opacity:.75;margin-left:5px;font-variant-numeric:tabular-nums}
+.rs-state{margin:14px 0 4px;font-size:14px;color:var(--muted)}
+.rs-state:empty{display:none}
+.rs-state.err{color:var(--red)}
+.rs-state button,.rs-btn{min-height:44px;margin-top:10px;padding:10px 18px;border-radius:12px;border:none;background:var(--gold);color:#fff;font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:600;cursor:pointer}
+.rs-item{display:block;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:10px;min-height:44px}
+.rs-item:hover{border-color:var(--border2)}
+.rs-item.on{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.rs-item .t{font-size:16px;font-weight:600;line-height:1.3}
+.rs-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--muted);margin-top:5px}
+.rs-item .bl{font-size:14px;line-height:1.45;margin-top:7px;color:var(--text)}
+.rs-status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text);border:1.5px solid var(--border2);border-radius:99px;padding:1px 9px}
+.rs-status::before{content:'';width:7px;height:7px;border-radius:99px;background:var(--faint)}
+.rs-status.active{border-color:var(--gold)}.rs-status.active::before{background:var(--gold)}
+.rs-status.worked{border-color:var(--green)}.rs-status.worked::before{background:var(--green)}
+.rs-status.failed{border-color:var(--red)}.rs-status.failed::before{background:var(--red)}
+.rs-status.done{border-color:var(--blue)}.rs-status.done::before{background:var(--blue)}
+mark{background:rgba(217,169,60,.38);color:inherit;border-radius:3px;padding:0 1px}
+.rs-group{margin-top:26px}
+.rs-group h2{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.rs-group .note{font-size:13px;color:var(--muted);margin-top:8px}
+.rs-updated{font-size:11.5px;color:var(--faint);margin-top:26px}
+.rs-pane .card{padding:20px}
+.rs-pane h2.rs-ct{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0 0 4px;text-transform:none;color:var(--text);display:block}
+#resApp h2.rs-ct:focus{outline:none}
+.rs-sec{margin-top:18px}
+.rs-sec h3{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rs-sec .txt{font-size:15px;line-height:1.55}
+.rs-sec.bottom .txt{font-size:16.5px;font-weight:500}
+.rs-sec ul{padding-left:20px;margin:4px 0}
+.rs-sec li{margin:3px 0;line-height:1.5}
+.rs-sec p+p,.rs-sec p+ul,.rs-sec ul+p{margin-top:8px}
+.rs-link{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;margin:6px 0;border:1px solid var(--border2);border-radius:10px;background:var(--surface2);color:var(--text);text-decoration:none;font-family:'Inter',system-ui,sans-serif;font-size:14px;width:100%;text-align:left;cursor:pointer}
+.rs-link .k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);flex-shrink:0}
+.rs-link .w{margin-left:auto;font-size:12px;color:var(--muted);flex-shrink:0}
+.rs-link.dead{cursor:default;opacity:.75;background:none}
+.rs-step{padding:10px 0;border-top:1px solid var(--border)}
+.rs-step:first-of-type{border-top:none}
+.rs-step .s{font-size:14.5px;font-weight:500;line-height:1.4}
+.rs-step .d{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.rs-done{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--border2);border-radius:6px;padding:0 6px;margin-right:6px}
+.rs-done.yes{border-color:var(--green)}
+.rs-steplink{display:inline-flex;align-items:center;min-height:44px}
+.rs-empty-pane{color:var(--muted);font-size:14px;padding:40px 10px;text-align:center}
+.rs-reader{font-size:15px;line-height:1.6}
+.rs-reader h3{font-size:17px;margin:18px 0 6px;line-height:1.3}
+.rs-reader p{margin:8px 0}
+.rs-reader ul{padding-left:20px;margin:6px 0}
+.rs-reader pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;background:var(--surface2);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre;margin:8px 0;max-width:100%}
+.rs-cardtop{display:flex;align-items:center;gap:6px;margin:-6px 0 8px -8px}
+.rs-cardtop span{font-size:13px;color:var(--muted)}
+@media (min-width:900px){
+  .rs-body{display:grid;grid-template-columns:minmax(330px,430px) 1fr;gap:24px;align-items:start}
+  .rs-pane{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+}
+@media (max-width:899px){
+  #resApp.rs-detail .rs-listside{display:none}
+  #resApp:not(.rs-detail) .rs-pane{display:none}
+  #resApp.rs-detail .rs-top{display:none}
+}
 </style>
 </head>
 <body>
@@ -307,8 +381,23 @@ nav button.on{color:var(--gold)}
   <div class="rh-top"><div class="rh-mark">RAYA <span>HOME</span></div><div class="rh-who"><span id="rhWho"></span><a id="rhOut">Sign out</a></div></div>
   <button class="rh-tile live" id="rhLift" data-section="lift"><b>Lift</b><small id="rhLiftSub">Today's workout, calendar, maxes, stats</small></button>
   <a class="rh-tile live" data-section="budget" href="https://reggi.taildc9cad.ts.net:8790/budget" rel="noopener" style="text-decoration:none"><b>Budget</b><small>This month's spending snapshot · Needs Tailscale on</small></a>
-  <div class="rh-tile off" data-section="research"><b>Research</b><small>Coming</small></div>
-  <div class="rh-build">Raya Home · home-1.2 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi</div>
+  <button class="rh-tile live" id="rhResearch" data-section="research"><b>Research</b><small>Topics, decisions, reports and to-do steps</small></button>
+  <div class="rh-build">Raya Home · home-1.3 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi · research</div>
+</div>
+<div id="resApp" hidden>
+  <div class="rs-top"><button class="rh-back rs-back" id="rsHome" aria-label="Back to Home">&#8249;</button><h1 class="rh-mark">RAYA <span>RESEARCH</span></h1></div>
+  <div class="rs-body">
+    <div class="rs-listside">
+      <label class="rs-sr" for="rsQ">Search research</label>
+      <input id="rsQ" class="rs-q" type="search" placeholder="Search topics, steps and reports" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <div id="rsChips"></div>
+      <div id="rsState" class="rs-state" role="status" aria-live="polite"></div>
+      <div id="rsList"></div>
+      <div id="rsExtra"></div>
+      <div id="rsUpdated" class="rs-updated"></div>
+    </div>
+    <div class="rs-pane" id="rsPane" aria-live="polite"></div>
+  </div>
 </div>
 <div id="liftApp" hidden>
 <header>
@@ -1288,6 +1377,290 @@ window.addEventListener('pageshow',e=>{if(e.persisted&&safeReload())load();});
 function liftBoot(){return load().catch(e=>{console.log('load failed',e);}).then(()=>{try{const d=Draft.get();if(d&&!d.closed&&!Wiz.active&&Date.now()-(d.savedAt||0)<12*36e5)Wiz.resume();}catch(e){console.log('resume failed',e);}});}  // Raya Home: called by RH after sign-in
 </script>
 <script>
+// ---- Raya Home: Research section (RESEARCHTAB_1217) ---------------------------------------------
+// Read-only view of research_cards / research_steps / research_reports (owner-only in the database).
+// Safety: every piece of database text goes on the page through textContent (helper mk below);
+// links must be https; card/report text lives in memory only (never localStorage, never sw cache).
+// Addresses: #research  |  #research/<card>  |  #research/<card>/r/<report path>  |  #research/~r/<report path>
+const RS=(function(){
+  const byId=id=>document.getElementById(id);
+  const STATUS={active:'Active',parked:'Parked',worked:'Worked',failed:'Failed',done:'Done'};
+  const ORDER=['active','parked','worked','failed','done'];
+  const KIND={chat:'Chat',sheet:'Sheet',doc:'Doc',report:'Report',page:'Page'};
+  let D=null,phase='idle',errMsg='',notice='',loadP=null,wired=false;
+  let fArea=null,fStatus=null,q='',words=[];
+  let cur=null,listScroll=0;
+  let rep={path:null,row:undefined,err:null};      // the open report
+  let repRes=null,repTimer=null,repSeq=0;          // report search results {q,rows,err}
+
+  // ---- small helpers ----
+  function mk(tag,attrs,...kids){const e=document.createElement(tag);
+    if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;
+      if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':String(v));}
+    kids.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(typeof c==='object'?c:String(c));});return e;}
+  const norm=s=>(s==null?'':String(s)).toLowerCase();
+  const has=s=>s!=null&&String(s).trim()!=='';
+  const enc=encodeURIComponent;
+  const plainClick=ev=>!(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0);
+  const tagsOf=c=>norm(Array.isArray(c.tags)?c.tags.join(' '):c.tags);
+  const linksOf=c=>Array.isArray(c.links)?c.links.filter(l=>l&&typeof l==='object'):[];
+  const findCard=id=>D&&D.cards.find(c=>String(c.id)===String(id));
+  function safeUrl(u){try{const x=new URL(String(u));return x.protocol==='https:'?x.href:null;}catch(e){return null;}}
+  function fmtDate(d){if(!d)return '';const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(d));if(!m)return String(d);
+    return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+  function fmtStamp(t){if(!t)return '';const d=new Date(t);if(isNaN(d))return '';
+    return d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+  // text with search words wrapped in <mark>; returns DOM nodes only (no HTML strings)
+  function hl(text,ws){text=text==null?'':String(text);ws=ws||[];const low=text.toLowerCase();
+    if(!ws.length||low.length!==text.length)return document.createTextNode(text);
+    const r=[];ws.forEach(w=>{let i=0;while((i=low.indexOf(w,i))!==-1){r.push([i,i+w.length]);i+=w.length;}});
+    if(!r.length)return document.createTextNode(text);
+    r.sort((a,b)=>a[0]-b[0]);const m=[];r.forEach(x=>{const l=m[m.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else m.push(x.slice());});
+    const f=document.createDocumentFragment();let p=0;
+    m.forEach(([a,b])=>{if(a>p)f.append(text.slice(p,a));f.append(mk('mark',null,text.slice(a,b)));p=b;});
+    if(p<text.length)f.append(text.slice(p));return f;}
+  function stLabel(s){const k=norm(s);return mk('span',{class:'rs-status'+(STATUS[k]?' '+k:'')},STATUS[k]||(has(s)?String(s):'No status'));}
+
+  // ---- loading (memory only) ----
+  const isNet=e=>!navigator.onLine||/failed to fetch|networkerror|load failed|network request failed|fetch failed/i.test(String(e&&(e.message||e)));
+  const isJwt=e=>/jwt/i.test(String(e&&e.message||''))||String(e&&e.code||'')==='PGRST301';
+  const isDenied=e=>String(e&&e.code||'')==='42501'||/permission denied/i.test(String(e&&e.message||''));
+  function load(){
+    if(loadP)return loadP;
+    phase='loading';errMsg='';renderSide();renderPane();
+    loadP=(async()=>{
+      try{
+        if(!navigator.onLine){phase='offline';return;}
+        let s=null;try{s=(await RH.sb.auth.getSession()).data.session;}catch(e){}
+        if(!s){phase=navigator.onLine?'signin':'offline';return;}
+        const [c,t]=await Promise.all([
+          RH.sb.from('research_cards').select('id,title,area,status,bottom_line,decision,next_step,details,tags,links,step_ids,last_worked,updated_at').limit(5000),
+          RH.sb.from('research_steps').select('id,done,area,step,what_to_do,waiting_on,link,synced_at').order('id').limit(5000)]);
+        if(c.error){const e=c.error;phase=isNet(e)?'offline':isJwt(e)?'signin':isDenied(e)?'denied':'error';errMsg=String(e.message||e.code||'');return;}
+        const cards=(c.data||[]).filter(x=>x&&x.id!=null);
+        cards.forEach(x=>{x._t=norm(x.title);x._g=tagsOf(x);
+          x._h=[x.title,x.area,x._g,x.bottom_line,x.decision,x.next_step,x.details,linksOf(x).map(l=>l.label).join(' ')].map(norm).join('\n');});
+        cards.sort((a,b)=>String(b.last_worked||'').localeCompare(String(a.last_worked||''))||norm(a.title).localeCompare(norm(b.title)));
+        const steps=t.error?[]:(t.data||[]).filter(x=>x&&x.id!=null);
+        steps.forEach(x=>{x._h=[x.step,x.what_to_do,x.area,x.waiting_on,'#'+x.id].map(norm).join('\n');});
+        D={cards,steps,stepMap:new Map(steps.map(x=>[Number(x.id),x])),stepErr:!!t.error,reports:null,loadedAt:new Date()};
+        // which report links have a copied report, so a missing one is labelled instead of a dead click
+        const paths=[...new Set(cards.flatMap(x=>linksOf(x).filter(l=>norm(l.kind)==='report'&&has(l.path)).map(l=>String(l.path))))];
+        const found=new Set();let ok=true;
+        for(let i=0;i<paths.length;i+=100){
+          const r=await RH.sb.from('research_reports').select('path').in('path',paths.slice(i,i+100));
+          if(r.error){ok=false;break;}(r.data||[]).forEach(x=>found.add(x.path));}
+        D.reports=ok?found:null;                      // null = unknown, the reader will say if it is missing
+        phase=cards.length?'ready':'empty';
+      }catch(e){phase=isNet(e)?'offline':'error';errMsg=String(e&&e.message||e);}
+    })();
+    return loadP.then(()=>{loadP=null;});
+  }
+  function retry(){D=null;phase='idle';rep={path:null,row:undefined,err:null};repRes=null;return route();}
+
+  // ---- filters + search ----
+  const matches=c=>words.every(w=>c._h.includes(w));
+  const visibleCards=skip=>D?D.cards.filter(c=>(skip==='area'||fArea===null||(c.area||'')===fArea)&&(skip==='status'||fStatus===null||norm(c.status)===fStatus)&&matches(c)):[];
+  const score=c=>words.reduce((s,w)=>s+(c._t.includes(w)?10:0)+(c._g.includes(w)?5:0),0);
+  function setQ(v){q=v;words=[...new Set(norm(v).trim().split(/\s+/).filter(Boolean))];
+    renderSide();if(cur&&cur.card&&!cur.report)renderPane();scheduleReports();}
+  function scheduleReports(){clearTimeout(repTimer);const qq=q.trim();
+    if(!words.length){repRes=null;return;}
+    if(repRes&&repRes.q===qq)return;
+    repRes={q:qq,rows:null,err:null};renderExtra();
+    repTimer=setTimeout(async()=>{const my=++repSeq;let res;
+      try{const r=await RH.sb.from('research_reports').select('path,title,area,report_date')
+          .textSearch('fts',qq,{type:'websearch'}).order('report_date',{ascending:false,nullsFirst:false}).limit(30);
+        res=r.error?{q:qq,rows:null,err:isNet(r.error)?'offline':'error'}:{q:qq,rows:r.data||[],err:null};}
+      catch(e){res={q:qq,rows:null,err:isNet(e)?'offline':'error'};}
+      if(my!==repSeq||q.trim()!==qq)return;repRes=res;renderExtra();},350);}
+
+  // ---- navigation (same in-app back behaviour as Lift; the phone/browser Back button also works) ----
+  function go(hash,replace){if(replace)history.replaceState(history.state,'',hash);else history.pushState({rs:1},'',hash);route();}
+  function back(parent){
+    if(history.state&&history.state.rs){history.back();return;}   // we put this page on the history: step back
+    if(parent){history.replaceState(null,'',parent);route();}       // opened straight from an address
+    else{history.replaceState(null,'',location.pathname+location.search);RH.home();}}
+  function parse(){const hs=location.hash||'';if(!/^#research(\/|$)/.test(hs))return null;
+    const p=hs.slice(1).split('/').slice(1).map(x=>{try{return decodeURIComponent(x);}catch(e){return x;}});
+    if(!p.length||p[0]==='')return {card:null,report:null};
+    if(p[0]==='~r')return {card:null,report:p.slice(1).join('/')||null};
+    if(p[1]==='r'&&p.length>2)return {card:p[0],report:p.slice(2).join('/')||null};
+    return {card:p[0],report:null};}
+  function openCard(id){go('#research/'+enc(id),!!(cur&&cur.card&&!cur.report));}
+  async function route(){
+    const r0=parse();if(!r0){RH.home();return;}
+    wire();
+    const was=byId('resApp').classList.contains('rs-detail'),prevCard=cur&&cur.card;
+    if(!RH.visible('resApp'))RH.show('resApp');
+    if(!D)await load();
+    const r=parse();if(!r)return;                 // left Research while loading
+    cur=r;notice='';
+    if(D&&cur.card&&!findCard(cur.card)){
+      notice='There is no topic with the address "'+cur.card+'". Here is the full list.';
+      cur={card:null,report:cur.report};
+      if(!cur.report)history.replaceState(history.state,'','#research');}
+    const detail=phase==='ready'&&!!(cur.card||cur.report);
+    if(detail&&!was)listScroll=window.scrollY;
+    byId('resApp').classList.toggle('rs-detail',detail);
+    renderSide();renderPane();
+    const narrow=!window.matchMedia('(min-width:900px)').matches;
+    if(narrow){if(detail)window.scrollTo(0,0);else if(was)window.scrollTo(0,listScroll);}
+    if(detail){const t=byId('rsPaneTitle');if(t)t.focus({preventScroll:true});}
+    else if(was&&prevCard){const a=[...document.querySelectorAll('#rsList .rs-item')].find(x=>x.dataset.id===String(prevCard));if(a)a.focus({preventScroll:true});}
+  }
+  function onPop(){if(RH.visible('rhAuth'))return;if(parse()){route();return;}if(RH.visible('resApp'))RH.home();}
+
+  // ---- drawing: list side ----
+  function renderSide(){renderState();renderChips();renderList();renderExtra();renderUpdated();}
+  function retryBtn(){return mk('button',{type:'button',onclick:retry},'Retry');}
+  function renderState(){const S=byId('rsState');S.replaceChildren();S.className='rs-state';
+    const say=(msg,btn,err)=>{if(err)S.classList.add('err');S.append(mk('div',null,msg));if(btn)S.append(btn);};
+    if(phase==='loading')say('Loading research…');
+    else if(phase==='offline')say('You are offline. Research needs a connection; nothing is kept on this device.',retryBtn());
+    else if(phase==='signin')say('You are not signed in on this device right now.',mk('button',{type:'button',onclick:()=>RH.authScreen('Please sign in again.')},'Sign in'));
+    else if(phase==='denied'||phase==='empty')say('Nothing here for this account.');
+    else if(phase==='error')say('Could not load Research (database error'+(errMsg?': '+errMsg:'')+').',retryBtn(),true);
+    else if(phase==='ready'){
+      if(notice)say(notice);
+      if(!visibleCards().length)say(words.length?'No topics match "'+q.trim()+'"'+(fArea!==null||fStatus!==null?' with these filters.':'.'):'No topics match these filters.',
+        (fArea!==null||fStatus!==null)?mk('button',{type:'button',onclick:()=>{fArea=fStatus=null;renderSide();}},'Clear filters'):null);}}
+  function chipRow(label,g,items,sel,set){
+    return mk('div',{class:'rs-chiprow',role:'group','aria-label':label},mk('span',{class:'rs-lbl','aria-hidden':'true'},label),
+      items.map(([v,txt,n])=>mk('button',{type:'button',class:'rs-chip','data-g':g,'data-v':v===null?'*':v,'aria-pressed':String(sel===v),
+        onclick:()=>{set(sel===v?null:v);renderSide();
+          const b=[...document.querySelectorAll('#rsChips .rs-chip')].find(x=>x.dataset.g===g&&x.dataset.v===(v===null?'*':v));if(b)b.focus();}},
+        txt,mk('span',{class:'n'},String(n)))));}
+  function renderChips(){const C=byId('rsChips');C.replaceChildren();if(phase!=='ready')return;
+    const ac={},sc={};visibleCards('area').forEach(c=>{const k=c.area||'';ac[k]=(ac[k]||0)+1;});
+    visibleCards('status').forEach(c=>{const k=norm(c.status);sc[k]=(sc[k]||0)+1;});
+    const areas=[...new Set(D.cards.map(c=>c.area||''))].sort((a,b)=>a===''?1:b===''?-1:a.localeCompare(b));
+    const oi=s=>{const i=ORDER.indexOf(s);return i<0?99:i;};
+    const sts=[...new Set(D.cards.map(c=>norm(c.status)))].sort((a,b)=>oi(a)-oi(b));
+    C.append(chipRow('Area','a',[[null,'All areas',visibleCards('area').length],...areas.map(a=>[a,a||'No area',ac[a]||0])],fArea,v=>fArea=v));
+    C.append(chipRow('Status','s',[[null,'Any status',visibleCards('status').length],...sts.map(s=>[s,STATUS[s]||(s||'No status'),sc[s]||0])],fStatus,v=>fStatus=v));}
+  function cardItem(c){const on=cur&&cur.card!=null&&String(cur.card)===String(c.id);
+    return mk('a',{class:'rs-item'+(on?' on':''),href:'#research/'+enc(c.id),'data-id':String(c.id),'aria-current':on?'true':null,
+        onclick:ev=>{if(!plainClick(ev))return;ev.preventDefault();openCard(c.id);}},
+      mk('div',{class:'t'},hl(has(c.title)?c.title:'(untitled)',words)),
+      mk('div',{class:'rs-meta'},stLabel(c.status),has(c.area)?mk('span',null,hl(c.area,words)):null,has(c.last_worked)?mk('span',null,fmtDate(c.last_worked)):null),
+      has(c.bottom_line)?mk('div',{class:'bl'},hl(c.bottom_line,words)):null);}
+  function renderList(){const L=byId('rsList');L.replaceChildren();if(phase!=='ready')return;
+    let list=visibleCards();if(words.length)list=list.map(c=>[c,score(c)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    if(words.length)L.append(mk('div',{class:'rs-group',style:'margin-top:18px'},mk('h2',null,'Topics ('+list.length+')')));
+    list.forEach(c=>L.append(cardItem(c)));}
+  function stepRow(s){const done=s.done===true||norm(s.done)==='true';const u=safeUrl(s.link);
+    return mk('div',{class:'rs-step'},
+      mk('div',{class:'s'},mk('span',{class:'rs-done'+(done?' yes':'')},done?'Done':'Open'),hl(has(s.step)?s.step:'Step '+s.id,words)),
+      mk('div',{class:'d'},'Step #'+s.id+(has(s.area)?' · ':''),has(s.area)?hl(s.area,words):null),
+      has(s.what_to_do)?mk('div',{class:'d'},hl(s.what_to_do,words)):null,
+      has(s.waiting_on)?mk('div',{class:'d'},'Waiting on: ',hl(s.waiting_on,words)):null,
+      u?mk('div',{class:'d'},mk('a',{class:'v rs-steplink',href:u,target:'_blank',rel:'noopener noreferrer'},'Open link')):null);}
+  function renderExtra(){const X=byId('rsExtra');X.replaceChildren();if(phase!=='ready'||!words.length)return;
+    const st=D.steps.filter(s=>words.every(w=>s._h.includes(w)));
+    X.append(mk('section',{class:'rs-group','aria-label':'Matching to-do steps'},mk('h2',null,'To-do steps ('+st.length+')'),
+      st.length?st.slice(0,40).map(stepRow):mk('div',{class:'note'},D.stepErr?'The to-do list could not be loaded.':'No to-do steps match.'),
+      st.length>40?mk('div',{class:'note'},'Showing the first 40.'):null));
+    const g=mk('section',{class:'rs-group','aria-label':'Matching reports'},mk('h2',null,'Reports'+(repRes&&repRes.rows?' ('+repRes.rows.length+')':'')));
+    if(!repRes||repRes.q!==q.trim()||(!repRes.rows&&!repRes.err))g.append(mk('div',{class:'note'},'Searching reports…'));
+    else if(repRes.err)g.append(mk('div',{class:'note'},repRes.err==='offline'?'Report search needs a connection.':'Report search failed. Try again in a moment.'));
+    else if(!repRes.rows.length)g.append(mk('div',{class:'note'},'No reports match.'));
+    else repRes.rows.forEach(r=>g.append(mk('a',{class:'rs-item',href:'#research/~r/'+enc(r.path),onclick:ev=>{if(!plainClick(ev))return;ev.preventDefault();go('#research/~r/'+enc(r.path));}},
+      mk('div',{class:'t'},hl(has(r.title)?r.title:r.path,words)),
+      mk('div',{class:'rs-meta'},mk('span',null,'Report'),has(r.area)?mk('span',null,r.area):null,has(r.report_date)?mk('span',null,fmtDate(r.report_date)):null))));
+    X.append(g);}
+  function renderUpdated(){const U=byId('rsUpdated');U.replaceChildren();if(!D||phase!=='ready')return;
+    const mx=(arr,k)=>arr.reduce((m,x)=>x[k]&&String(x[k])>m?String(x[k]):m,'');
+    const parts=[];const cu=mx(D.cards,'updated_at'),su=mx(D.steps,'synced_at');
+    if(cu)parts.push('Topics last changed '+fmtStamp(cu));if(su)parts.push('to-do list copied '+fmtStamp(su));
+    parts.push('loaded '+fmtStamp(D.loadedAt));U.textContent=parts.join(' · ');}
+
+  // ---- drawing: card / report pane ----
+  function sec(title,cls,...kids){return mk('section',{class:'rs-sec'+(cls?' '+cls:'')},mk('h3',null,title),kids);}
+  function richText(t){const box=mk('div',{class:'txt'});let p=null,ul=null;
+    String(t).replace(/\r\n?/g,'\n').split('\n').forEach(line=>{const m=/^\s*[-•*]\s+(.*)$/.exec(line);
+      if(m){p=null;if(!ul){ul=mk('ul');box.append(ul);}ul.append(mk('li',null,hl(m[1],words)));return;}
+      ul=null;if(!line.trim()){p=null;return;}
+      if(!p){p=mk('p');box.append(p);}else p.append(mk('br'));p.append(hl(line,words));});
+    return box;}
+  function linkEl(c,l){const kind=norm(l.kind);const label=has(l.label)?String(l.label):has(l.path)?String(l.path):'Link';
+    const k=mk('span',{class:'k'},KIND[kind]||'Link'),w=has(l.when)?mk('span',{class:'w'},fmtDate(l.when)):null;
+    if(kind==='report'&&has(l.path)){
+      if(D.reports&&!D.reports.has(String(l.path)))return mk('div',{class:'rs-link dead'},k,mk('span',null,hl(label,words),' · Report not copied yet'),w);
+      const href='#research/'+enc(c.id)+'/r/'+enc(l.path);
+      return mk('a',{class:'rs-link',href,onclick:ev=>{if(!plainClick(ev))return;ev.preventDefault();go(href);}},k,mk('span',null,hl(label,words)),w);}
+    const u=safeUrl(l.url);
+    if(!u)return mk('div',{class:'rs-link dead'},k,mk('span',null,hl(label,words),kind==='report'?' · Report not copied yet':' · no secure (https) address'),w);
+    return mk('a',{class:'rs-link',href:u,target:'_blank',rel:'noopener noreferrer'},k,mk('span',null,hl(label,words)),w);}
+  function stepEl(id){const s=D.stepMap.get(Number(id));
+    return s?stepRow(s):mk('div',{class:'rs-step'},mk('div',{class:'s'},'Step #'+id),mk('div',{class:'d'},'Not in the copied to-do list yet.'));}
+  function paneTop(label,onBack){return mk('div',{class:'rs-cardtop'},
+    mk('button',{class:'rh-back rs-back',type:'button','aria-label':label,onclick:onBack},'‹'),mk('span',null,label));}
+  function cardView(c){
+    const parts=[paneTop('Back to the list',()=>back('#research')),
+      mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},hl(has(c.title)?c.title:'(untitled)',words)),
+      mk('div',{class:'rs-meta'},stLabel(c.status),has(c.area)?mk('span',null,c.area):null,has(c.last_worked)?mk('span',null,'Last worked '+fmtDate(c.last_worked)):null)];
+    if(has(c.bottom_line))parts.push(sec('Bottom line','bottom',richText(c.bottom_line)));
+    if(has(c.decision))parts.push(sec('Your decision','',richText(c.decision)));
+    if(has(c.next_step))parts.push(sec('Next step','',richText(c.next_step)));
+    if(has(c.details))parts.push(sec('Details','',richText(c.details)));
+    const L=linksOf(c).map(l=>linkEl(c,l));if(L.length)parts.push(sec('Links','',L));
+    const ids=Array.isArray(c.step_ids)?c.step_ids.filter(x=>x!=null):[];if(ids.length)parts.push(sec('To-do steps','',ids.map(stepEl)));
+    return mk('article',{class:'card'},parts);}
+  const strip=s=>s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/`([^`]+)`/g,'$1');
+  function mdLite(t){const box=mk('div',{class:'rs-reader'});let p=null,ul=null,pre=null,fence=false;
+    for(const line of String(t).replace(/\r\n?/g,'\n').split('\n')){
+      if(/^\s*```/.test(line)){p=ul=null;if(fence){fence=false;pre=null;}else{fence=true;pre=mk('pre');box.append(pre);}continue;}
+      if(fence){pre.append(line+'\n');continue;}
+      if(/^\s*\|/.test(line)){p=ul=null;if(!pre){pre=mk('pre');box.append(pre);}pre.append(line+'\n');continue;}
+      pre=null;
+      const hm=/^\s{0,3}#{1,6}\s+(.*)$/.exec(line);if(hm){p=ul=null;box.append(mk('h3',null,strip(hm[1].replace(/\s+#+\s*$/,''))));continue;}
+      const bm=/^\s*[-*•]\s+(.*)$/.exec(line);if(bm){p=null;if(!ul){ul=mk('ul');box.append(ul);}ul.append(mk('li',null,strip(bm[1])));continue;}
+      ul=null;if(!line.trim()){p=null;continue;}
+      if(/^\s*\d+[.)]\s/.test(line))p=null;
+      if(!p){p=mk('p');box.append(p);}else p.append(' ');p.append(strip(line));}
+    return box;}
+  async function fetchReport(path){rep={path,row:undefined,err:null};
+    let r;try{r=await RH.sb.from('research_reports').select('path,title,area,report_date,body,synced_at').eq('path',path).maybeSingle();}
+    catch(e){r={error:e};}
+    if(rep.path!==path)return;
+    if(r.error)rep.err=isNet(r.error)?'offline':'error';else rep.row=r.data||null;
+    renderPane();const t=byId('rsPaneTitle');if(t&&cur&&cur.report===path)t.focus({preventScroll:true});}
+  function reportView(){
+    const backTo=cur.card?'#research/'+enc(cur.card):'#research';
+    const top=paneTop(cur.card?'Back to the topic':'Back to the list',()=>back(backTo));
+    if(rep.path!==cur.report){fetchReport(cur.report);}
+    const box=mk('article',{class:'card'},top);
+    if(rep.row===undefined&&!rep.err)box.append(mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},'Loading report…'));
+    else if(rep.err)box.append(mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},rep.err==='offline'?'You are offline':'Could not load this report'),
+      mk('button',{type:'button',class:'rs-btn',onclick:()=>{rep={path:null,row:undefined,err:null};renderPane();}},'Retry'));
+    else if(rep.row===null)box.append(mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},'Report not copied yet'),
+      mk('p',{class:'rs-sec txt'},'This report has not been copied to Raya Home yet. The nightly copy runs at 3:40 AM.'));
+    else{const r=rep.row;box.append(mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},has(r.title)?r.title:r.path),
+      mk('div',{class:'rs-meta'},mk('span',null,'Report'),has(r.area)?mk('span',null,r.area):null,has(r.report_date)?mk('span',null,fmtDate(r.report_date)):null),
+      mk('div',{class:'rs-sec'},mdLite(r.body||'')));}
+    return box;}
+  function renderPane(){const P=byId('rsPane');const keep=P.scrollTop;P.replaceChildren();
+    if(phase!=='ready'||!cur||!(cur.card||cur.report)){if(phase==='ready')P.append(mk('div',{class:'rs-empty-pane'},'Pick a topic to read it here.'));return;}
+    if(cur.report)P.append(reportView());else{const c=findCard(cur.card);if(c)P.append(cardView(c));}
+    P.scrollTop=keep;}
+
+  // ---- wiring ----
+  function wire(){if(wired)return;wired=true;
+    window.addEventListener('popstate',onPop);
+    window.addEventListener('online',()=>{if(RH.visible('resApp')&&phase==='offline')retry();});
+    byId('rsHome').onclick=()=>back(null);
+    const Q=byId('rsQ');Q.addEventListener('input',()=>setQ(Q.value));
+    Q.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.value){Q.value='';setQ('');}else if(e.key==='Enter')Q.blur();});}
+  function open(){go('#research');}
+  function clear(){D=null;phase='idle';q='';words=[];fArea=fStatus=null;cur=null;notice='';rep={path:null,row:undefined,err:null};repRes=null;
+    ['rsList','rsExtra','rsChips','rsState','rsUpdated','rsPane'].forEach(id=>byId(id).replaceChildren());byId('rsQ').value='';
+    byId('resApp').classList.remove('rs-detail');if(parse())history.replaceState(null,'',location.pathname+location.search);}
+  const wanted=()=>!!parse();
+  return {open,route,wire,clear,wanted};
+})();
+</script>
+<script>
 // ---- Raya Home shell (RAYAHOME_1_1213): sign-in, Home screen, opens Lift ----------------------
 // Sign-in copied from Raya Book: username + password, username -> <username>@raya-hq.com. No sign-up.
 const RH=(function(){
@@ -1298,7 +1671,7 @@ const RH=(function(){
   const el=id=>document.getElementById(id);
   let booted=false,who='';
   const stored=()=>{try{return !!localStorage.getItem(STORE);}catch(e){return false;}};
-  function show(which){['rhAuth','rhHome','liftApp'].forEach(id=>el(id).hidden=(id!==which));window.scrollTo(0,0);}
+  function show(which){['rhAuth','rhHome','liftApp','resApp'].forEach(id=>el(id).hidden=(id!==which));window.scrollTo(0,0);}
   function freshDraft(){try{const d=Draft.get();return d&&!d.closed&&Date.now()-(d.savedAt||0)<12*36e5?d:null;}catch(e){return null;}}
   function home(){
     const d=freshDraft();
@@ -1324,18 +1697,21 @@ const RH=(function(){
     el('rhPass').value='';enter(data.session);}
   function enter(s){
     if(s){H.Authorization='Bearer '+s.access_token;who=((s.user&&s.user.email)||'').replace(USER_DOMAIN,'');}
+    if(RS.wanted())return RS.route();             // a #research address opens Research (RESEARCHTAB_1217)
     if(freshDraft())lift();else home();}         // an unfinished workout opens straight into Lift, as RayaLift did
   async function start(){
     el('rhGo').onclick=signIn;el('rhPass').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
     el('rhLift').onclick=lift;el('rhBack').onclick=home;
+    el('rhResearch').onclick=RS.open;RS.wire();     // Research (RESEARCHTAB_1217)
     el('rhOut').onclick=async()=>{if(!confirm('Sign out of Raya Home on this phone?'))return;await sb.auth.signOut().catch(()=>{});
-      try{localStorage.removeItem(STORE);}catch(e){}delete H.Authorization;booted=false;STATE=null;authScreen('Signed out.');};
+      try{localStorage.removeItem(STORE);}catch(e){}delete H.Authorization;booted=false;STATE=null;RS.clear();authScreen('Signed out.');};
     sb.auth.onAuthStateChange((ev,s)=>{if(s)H.Authorization='Bearer '+s.access_token;});
     let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
     if(s)return enter(s);
     if(stored())return enter(null);               // signed in before but no signal right now: still open the app + the saved workout
     authScreen('');}
-  return {auth,home,lift,start,sb};
+  const visible=id=>!el(id).hidden;
+  return {auth,home,lift,start,sb,show,authScreen,visible};
 })();
 RH.start();
 </script>
