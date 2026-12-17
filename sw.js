@@ -1,4 +1,4 @@
-const CACHE='rayahome-v22';   // Raya Home (was rayalift-v20). Same behaviour as before: network first, cache for offline.
+const CACHE='rayahome-v23';   // Raya Home (was rayalift-v20). Same behaviour as before: network first, cache for offline.
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
