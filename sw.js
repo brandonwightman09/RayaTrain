@@ -1,4 +1,4 @@
-const CACHE='rayahome-v25';   // Raya Home (was rayalift-v20). v25 = Research section (RESEARCHTAB_1217). Same behaviour as before: network first, cache for offline.
+const CACHE='rayahome-v26';   // Raya Home (was rayalift-v20). v25 = Research section, v26 = its computer layout. Same behaviour as before: network first, cache for offline.
 self.addEventListener('install',e=>{self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{

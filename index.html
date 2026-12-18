@@ -357,11 +357,60 @@ mark{background:rgba(217,169,60,.38);color:inherit;border-radius:3px;padding:0 1
 .rs-reader pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;background:var(--surface2);border-radius:8px;padding:10px;overflow-x:auto;white-space:pre;margin:8px 0;max-width:100%}
 .rs-cardtop{display:flex;align-items:center;gap:6px;margin:-6px 0 8px -8px}
 .rs-cardtop span{font-size:13px;color:var(--muted)}
-@media (min-width:900px){
-  .rs-body{display:grid;grid-template-columns:minmax(330px,430px) 1fr;gap:24px;align-items:start}
-  .rs-pane{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.rs-notes summary{cursor:pointer;color:var(--gold);font-size:13px;font-weight:600;padding:8px 0}
+.rs-notes .d{white-space:pre-line}
+.rs-w{display:none}
+/* Computer layout (RESEARCH_DESKTOP_1217): filters | list | reading area, each scrolls by itself */
+@media (min-width:900px) and (min-height:500px){
+  .rs-w{display:inline}.rs-n{display:none}
+  body:has(#resApp:not([hidden])){padding-bottom:0}
+  #resApp{max-width:1900px;height:100vh;padding:0;display:grid;grid-template-columns:196px minmax(290px,27%) minmax(0,1fr);grid-template-rows:64px minmax(0,1fr)}
+  .rs-body,.rs-listside{display:contents}
+  .rs-top{grid-column:1/3;grid-row:1;margin:0;padding:0 12px;border-bottom:1px solid var(--border)}
+  .rs-qbox{grid-column:3;grid-row:1;display:flex;align-items:center;padding:0 24px;border-bottom:1px solid var(--border)}
+  .rs-q{min-height:40px;padding:8px 14px;font-size:15px;border-radius:10px;max-width:640px}
+  #rsChips{grid-column:1;grid-row:2;overflow-y:auto;padding:8px 10px 20px;border-right:1px solid var(--border)}
+  .rs-scroll{grid-column:2;grid-row:2;overflow-y:auto;padding:0 0 20px;border-right:1px solid var(--border)}
+  .rs-pane{grid-column:3;grid-row:2;overflow-y:auto;padding:24px 28px 48px;container-type:inline-size}
+  .rs-chiprow{display:block;margin:12px 0 18px}
+  .rs-chiprow .rs-lbl{display:block;padding:0 10px 6px}
+  .rs-chip{display:flex;width:100%;min-height:32px;align-items:center;justify-content:space-between;text-align:left;padding:5px 10px;border:none;border-radius:8px;background:none;font-size:13.5px}
+  .rs-chip:hover{background:var(--surface2)}
+  .rs-chip[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold)}
+  .rs-item{margin:0;border:none;border-bottom:1px solid var(--border);border-radius:0;background:none;padding:11px 16px}
+  .rs-item:hover{background:var(--surface2)}
+  .rs-item.on{background:var(--gold-soft);border-bottom-color:var(--border)}
+  #resApp .rs-item:focus-visible,#resApp .rs-chip:focus-visible{outline-offset:-2px}
+  .rs-item .t{font-size:14.5px}
+  .rs-item .bl{font-size:13px;margin-top:4px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .rs-item .rs-meta{font-size:12px;margin-top:4px}
+  .rs-item .rs-status{border:none;padding:0;font-size:12px}
+  .rs-state:not(:empty),.rs-scroll .rs-group h2,.rs-scroll .rs-group .note,.rs-scroll .rs-step,.rs-updated{padding-left:16px;padding-right:16px}
+  .rs-pane .card{padding:0;border:none;background:none;box-shadow:none;margin:0;max-width:1180px}
+  .rs-pane h2.rs-ct{font-size:27px}
+  .rs-pane .rs-main{max-width:74ch}
+  .rs-reader{max-width:90ch}
+  .rs-link{min-height:38px}
+  .rs-cardtop .rs-back{min-width:34px;min-height:34px;font-size:24px}
+  .rs-next{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;line-height:1.45}
+  .rs-next th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 16px 8px 0}
+  .rs-next td{vertical-align:top;border-top:1px solid var(--border);padding:11px 16px 11px 0}
+  .rs-next td:first-child{width:34%}
+  .rs-next td:last-child{white-space:nowrap;color:var(--muted);font-size:13px;padding-right:0}
+  .rs-next a{color:var(--text);font-weight:600;text-decoration:none}
+  .rs-next a:hover{color:var(--gold);text-decoration:underline}
+  @container (min-width:760px){
+    .rs-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,34%);gap:36px;align-items:start}
+    .rs-cols.one{display:block}
+  }
+  #rhHome{max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start;padding-top:48px}
+  #rhHome .rh-top,#rhHome .rh-build{grid-column:1/-1}
+  #rhHome .rh-tile{margin:0;min-height:140px;padding:24px;display:flex;flex-direction:column;justify-content:flex-start}
+  #rhHome .rh-tile.live:hover{background:var(--surface2)}
+  #rhHome .rh-who{font-size:13px}
 }
-@media (max-width:899px){
+@media (min-width:900px) and (min-height:500px) and (pointer:coarse){.rs-chip{min-height:44px}}
+@media not all and (min-width:900px) and (min-height:500px){
   #resApp.rs-detail .rs-listside{display:none}
   #resApp:not(.rs-detail) .rs-pane{display:none}
   #resApp.rs-detail .rs-top{display:none}
@@ -382,19 +431,21 @@ mark{background:rgba(217,169,60,.38);color:inherit;border-radius:3px;padding:0 1
   <button class="rh-tile live" id="rhLift" data-section="lift"><b>Lift</b><small id="rhLiftSub">Today's workout, calendar, maxes, stats</small></button>
   <a class="rh-tile live" data-section="budget" href="https://reggi.taildc9cad.ts.net:8790/budget" rel="noopener" style="text-decoration:none"><b>Budget</b><small>This month's spending snapshot · Needs Tailscale on</small></a>
   <button class="rh-tile live" id="rhResearch" data-section="research"><b>Research</b><small>Topics, decisions, reports and to-do steps</small></button>
-  <div class="rh-build">Raya Home · home-1.3 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi · research</div>
+  <div class="rh-build">Raya Home · home-1.4 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi · research</div>
 </div>
 <div id="resApp" hidden>
   <div class="rs-top"><button class="rh-back rs-back" id="rsHome" aria-label="Back to Home">&#8249;</button><h1 class="rh-mark">RAYA <span>RESEARCH</span></h1></div>
   <div class="rs-body">
     <div class="rs-listside">
-      <label class="rs-sr" for="rsQ">Search research</label>
-      <input id="rsQ" class="rs-q" type="search" placeholder="Search topics, steps and reports" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <div class="rs-qbox"><label class="rs-sr" for="rsQ">Search research</label>
+      <input id="rsQ" class="rs-q" type="search" placeholder="Search topics, steps and reports" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
       <div id="rsChips"></div>
+      <div class="rs-scroll" id="rsScroll">
       <div id="rsState" class="rs-state" role="status" aria-live="polite"></div>
       <div id="rsList"></div>
       <div id="rsExtra"></div>
       <div id="rsUpdated" class="rs-updated"></div>
+      </div>
     </div>
     <div class="rs-pane" id="rsPane" aria-live="polite"></div>
   </div>
@@ -1389,7 +1440,8 @@ const RS=(function(){
   const KIND={chat:'Chat',sheet:'Sheet',doc:'Doc',report:'Report',page:'Page'};
   let D=null,phase='idle',errMsg='',notice='',loadP=null,wired=false;
   let fArea=null,fStatus=null,q='',words=[];
-  let cur=null,listScroll=0;
+  let cur=null,listScroll=0,paneKey='';
+  const wide=()=>window.matchMedia('(min-width:900px) and (min-height:500px)').matches;
   let rep={path:null,row:undefined,err:null};      // the open report
   let repRes=null,repTimer=null,repSeq=0;          // report search results {q,rows,err}
 
@@ -1463,7 +1515,7 @@ const RS=(function(){
   const visibleCards=skip=>D?D.cards.filter(c=>(skip==='area'||fArea===null||(c.area||'')===fArea)&&(skip==='status'||fStatus===null||norm(c.status)===fStatus)&&matches(c)):[];
   const score=c=>words.reduce((s,w)=>s+(c._t.includes(w)?10:0)+(c._g.includes(w)?5:0),0);
   function setQ(v){q=v;words=[...new Set(norm(v).trim().split(/\s+/).filter(Boolean))];
-    renderSide();if(cur&&cur.card&&!cur.report)renderPane();scheduleReports();}
+    renderSide();byId('rsScroll').scrollTop=0;if(cur&&!cur.report)renderPane();scheduleReports();}
   function scheduleReports(){clearTimeout(repTimer);const qq=q.trim();
     if(!words.length){repRes=null;return;}
     if(repRes&&repRes.q===qq)return;
@@ -1504,7 +1556,7 @@ const RS=(function(){
     if(detail&&!was)listScroll=window.scrollY;
     byId('resApp').classList.toggle('rs-detail',detail);
     renderSide();renderPane();
-    const narrow=!window.matchMedia('(min-width:900px)').matches;
+    const narrow=!wide();
     if(narrow){if(detail)window.scrollTo(0,0);else if(was)window.scrollTo(0,listScroll);}
     if(detail){const t=byId('rsPaneTitle');if(t)t.focus({preventScroll:true});}
     else if(was&&prevCard){const a=[...document.querySelectorAll('#rsList .rs-item')].find(x=>x.dataset.id===String(prevCard));if(a)a.focus({preventScroll:true});}
@@ -1512,7 +1564,8 @@ const RS=(function(){
   function onPop(){if(RH.visible('rhAuth'))return;if(parse()){route();return;}if(RH.visible('resApp'))RH.home();}
 
   // ---- drawing: list side ----
-  function renderSide(){renderState();renderChips();renderList();renderExtra();renderUpdated();}
+  function renderSide(){const S=byId('rsScroll'),C=byId('rsChips'),a=S.scrollTop,b=C.scrollTop;
+    renderState();renderChips();renderList();renderExtra();renderUpdated();S.scrollTop=a;C.scrollTop=b;}
   function retryBtn(){return mk('button',{type:'button',onclick:retry},'Retry');}
   function renderState(){const S=byId('rsState');S.replaceChildren();S.className='rs-state';
     const say=(msg,btn,err)=>{if(err)S.classList.add('err');S.append(mk('div',null,msg));if(btn)S.append(btn);};
@@ -1524,11 +1577,11 @@ const RS=(function(){
     else if(phase==='ready'){
       if(notice)say(notice);
       if(!visibleCards().length)say(words.length?'No topics match "'+q.trim()+'"'+(fArea!==null||fStatus!==null?' with these filters.':'.'):'No topics match these filters.',
-        (fArea!==null||fStatus!==null)?mk('button',{type:'button',onclick:()=>{fArea=fStatus=null;renderSide();}},'Clear filters'):null);}}
+        (fArea!==null||fStatus!==null)?mk('button',{type:'button',onclick:()=>{fArea=fStatus=null;renderSide();if(cur&&!cur.card&&!cur.report)renderPane();}},'Clear filters'):null);}}
   function chipRow(label,g,items,sel,set){
     return mk('div',{class:'rs-chiprow',role:'group','aria-label':label},mk('span',{class:'rs-lbl','aria-hidden':'true'},label),
       items.map(([v,txt,n])=>mk('button',{type:'button',class:'rs-chip','data-g':g,'data-v':v===null?'*':v,'aria-pressed':String(sel===v),
-        onclick:()=>{set(sel===v?null:v);renderSide();
+        onclick:()=>{set(sel===v?null:v);renderSide();byId('rsScroll').scrollTop=0;if(cur&&!cur.card&&!cur.report)renderPane();
           const b=[...document.querySelectorAll('#rsChips .rs-chip')].find(x=>x.dataset.g===g&&x.dataset.v===(v===null?'*':v));if(b)b.focus();}},
         txt,mk('span',{class:'n'},String(n)))));}
   function renderChips(){const C=byId('rsChips');C.replaceChildren();if(phase!=='ready')return;
@@ -1549,12 +1602,18 @@ const RS=(function(){
     let list=visibleCards();if(words.length)list=list.map(c=>[c,score(c)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     if(words.length)L.append(mk('div',{class:'rs-group',style:'margin-top:18px'},mk('h2',null,'Topics ('+list.length+')')));
     list.forEach(c=>L.append(cardItem(c)));}
+  // long step notes fold away; they open by themselves when the search words are only found inside them
+  function stepNotes(s){const kids=[has(s.what_to_do)?mk('div',{class:'d'},hl(s.what_to_do,words)):null,
+      has(s.waiting_on)?mk('div',{class:'d'},'Status: ',hl(s.waiting_on,words)):null];
+    if(!kids[0]&&!kids[1])return null;
+    if(String(s.what_to_do||'').length+String(s.waiting_on||'').length<=160)return kids;
+    const top=norm(s.step)+' '+norm(s.area)+' #'+s.id;
+    return mk('details',{class:'rs-notes',open:words.length>0&&!words.every(w=>top.includes(w))},mk('summary',null,'Notes'),kids);}
   function stepRow(s){const done=s.done===true||norm(s.done)==='true';const u=safeUrl(s.link);
     return mk('div',{class:'rs-step'},
       mk('div',{class:'s'},mk('span',{class:'rs-done'+(done?' yes':'')},done?'Done':'Open'),hl(has(s.step)?s.step:'Step '+s.id,words)),
       mk('div',{class:'d'},'Step #'+s.id+(has(s.area)?' · ':''),has(s.area)?hl(s.area,words):null),
-      has(s.what_to_do)?mk('div',{class:'d'},hl(s.what_to_do,words)):null,
-      has(s.waiting_on)?mk('div',{class:'d'},'Waiting on: ',hl(s.waiting_on,words)):null,
+      stepNotes(s),
       u?mk('div',{class:'d'},mk('a',{class:'v rs-steplink',href:u,target:'_blank',rel:'noopener noreferrer'},'Open link')):null);}
   function renderExtra(){const X=byId('rsExtra');X.replaceChildren();if(phase!=='ready'||!words.length)return;
     const st=D.steps.filter(s=>words.every(w=>s._h.includes(w)));
@@ -1595,18 +1654,26 @@ const RS=(function(){
   function stepEl(id){const s=D.stepMap.get(Number(id));
     return s?stepRow(s):mk('div',{class:'rs-step'},mk('div',{class:'s'},'Step #'+id),mk('div',{class:'d'},'Not in the copied to-do list yet.'));}
   function paneTop(label,onBack){return mk('div',{class:'rs-cardtop'},
-    mk('button',{class:'rh-back rs-back',type:'button','aria-label':label,onclick:onBack},'‹'),mk('span',null,label));}
+    mk('button',{class:'rh-back rs-back',type:'button','aria-label':label,onclick:onBack},'‹'),mk('span',{class:'rs-n'},label),mk('span',{class:'rs-w'},/topic/.test(label)?label:'All next steps'));}
   function cardView(c){
-    const parts=[paneTop('Back to the list',()=>back('#research')),
+    const main=[],side=[],parts=[paneTop('Back to the list',()=>back('#research')),
       mk('h2',{class:'rs-ct',id:'rsPaneTitle',tabindex:'-1'},hl(has(c.title)?c.title:'(untitled)',words)),
       mk('div',{class:'rs-meta'},stLabel(c.status),has(c.area)?mk('span',null,c.area):null,has(c.last_worked)?mk('span',null,'Last worked '+fmtDate(c.last_worked)):null)];
-    if(has(c.bottom_line))parts.push(sec('Bottom line','bottom',richText(c.bottom_line)));
-    if(has(c.decision))parts.push(sec('Your decision','',richText(c.decision)));
-    if(has(c.next_step))parts.push(sec('Next step','',richText(c.next_step)));
-    if(has(c.details))parts.push(sec('Details','',richText(c.details)));
-    const L=linksOf(c).map(l=>linkEl(c,l));if(L.length)parts.push(sec('Links','',L));
-    const ids=Array.isArray(c.step_ids)?c.step_ids.filter(x=>x!=null):[];if(ids.length)parts.push(sec('To-do steps','',ids.map(stepEl)));
+    if(has(c.bottom_line))main.push(sec('Bottom line','bottom',richText(c.bottom_line)));
+    if(has(c.decision))main.push(sec('Your decision','',richText(c.decision)));
+    if(has(c.next_step))main.push(sec('Next step','',richText(c.next_step)));
+    if(has(c.details))main.push(sec('Details','',richText(c.details)));
+    const L=linksOf(c).map(l=>linkEl(c,l));if(L.length)side.push(sec('Links','',L));
+    const ids=Array.isArray(c.step_ids)?c.step_ids.filter(x=>x!=null):[];if(ids.length)side.push(sec('To-do steps','',ids.map(stepEl)));
+    parts.push(mk('div',{class:'rs-cols'+(side.length?'':' one')},mk('div',{class:'rs-main'},main),side.length?mk('div',{class:'rs-side'},side):null));
     return mk('article',{class:'card'},parts);}
+  // computer only: what the reading area shows before a topic is picked
+  function nextView(){const all=visibleCards().filter(c=>norm(c.status)==='active'&&has(c.next_step));
+    return mk('article',{class:'card'},mk('h2',{class:'rs-ct'},'What\'s next'),
+      mk('div',{class:'rs-meta'},all.length?all.length+' active topic'+(all.length===1?'':'s')+' with a next step, newest first':'No active topics with a next step match these filters.'),
+      all.length?mk('table',{class:'rs-next'},mk('thead',null,mk('tr',null,['Topic','Next step','Last'].map(t=>mk('th',{scope:'col'},t)))),
+        mk('tbody',null,all.map(c=>mk('tr',null,mk('td',null,mk('a',{href:'#research/'+enc(c.id),onclick:ev=>{if(!plainClick(ev))return;ev.preventDefault();openCard(c.id);}},hl(c.title,words))),
+          mk('td',null,hl(c.next_step,words)),mk('td',null,fmtDate(c.last_worked)))))):null);}
   const strip=s=>s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/__(.+?)__/g,'$1').replace(/`([^`]+)`/g,'$1');
   function mdLite(t){const box=mk('div',{class:'rs-reader'});let p=null,ul=null,pre=null,fence=false;
     for(const line of String(t).replace(/\r\n?/g,'\n').split('\n')){
@@ -1640,8 +1707,8 @@ const RS=(function(){
       mk('div',{class:'rs-meta'},mk('span',null,'Report'),has(r.area)?mk('span',null,r.area):null,has(r.report_date)?mk('span',null,fmtDate(r.report_date)):null),
       mk('div',{class:'rs-sec'},mdLite(r.body||'')));}
     return box;}
-  function renderPane(){const P=byId('rsPane');const keep=P.scrollTop;P.replaceChildren();
-    if(phase!=='ready'||!cur||!(cur.card||cur.report)){if(phase==='ready')P.append(mk('div',{class:'rs-empty-pane'},'Pick a topic to read it here.'));return;}
+  function renderPane(){const P=byId('rsPane');const key=cur?cur.card+'|'+cur.report:'';const keep=key===paneKey?P.scrollTop:0;paneKey=key;P.replaceChildren();
+    if(phase!=='ready'||!cur||!(cur.card||cur.report)){if(phase==='ready')P.append(nextView());P.scrollTop=keep;return;}
     if(cur.report)P.append(reportView());else{const c=findCard(cur.card);if(c)P.append(cardView(c));}
     P.scrollTop=keep;}
 
@@ -1649,7 +1716,7 @@ const RS=(function(){
   function wire(){if(wired)return;wired=true;
     window.addEventListener('popstate',onPop);
     window.addEventListener('online',()=>{if(RH.visible('resApp')&&phase==='offline')retry();});
-    byId('rsHome').onclick=()=>back(null);
+    byId('rsHome').onclick=()=>{if(wide()){history.pushState(null,'',location.pathname+location.search);RH.home();}else back(null);};
     const Q=byId('rsQ');Q.addEventListener('input',()=>setQ(Q.value));
     Q.addEventListener('keydown',e=>{if(e.key==='Escape'&&Q.value){Q.value='';setQ('');}else if(e.key==='Enter')Q.blur();});}
   function open(){go('#research');}
