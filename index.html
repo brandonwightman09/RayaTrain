@@ -409,6 +409,56 @@ mark{background:rgba(217,169,60,.38);color:inherit;border-radius:3px;padding:0 1
   #rhHome .rh-tile.live:hover{background:var(--surface2)}
   #rhHome .rh-who{font-size:13px}
 }
+/* Lift, computer layout (LIFT_DESKTOP_1217): menu on the left, pages use the full width */
+.mxl .maxrow{border-bottom:1px solid var(--border)}
+#wizBar{background:var(--bg)}
+@media (min-width:900px) and (min-height:500px){
+  body:has(#liftApp:not([hidden])){padding-bottom:0}
+  #liftApp header{position:sticky;top:0;z-index:20;height:64px;padding:0 28px 0 12px;align-items:center;background:var(--bg);border-bottom:1px solid var(--border)}
+  #liftApp .wordmark{font-size:26px;display:flex;align-items:center;gap:7px}
+  #liftApp .wordmark .rh-back{width:44px;height:44px;padding:0;font-size:30px}
+  #liftApp #dateline{font-size:14px}
+  #liftApp nav{top:64px;right:auto;width:196px;flex-direction:column;gap:2px;padding:18px 10px;border-top:none;border-right:1px solid var(--border);background:var(--bg);backdrop-filter:none}
+  #liftApp nav button{flex:none;text-align:left;font-size:14.5px;font-weight:500;letter-spacing:0;color:var(--text);padding:10px 12px;border-radius:8px}
+  #liftApp nav button:hover{background:var(--surface2)}
+  #liftApp nav button.on{background:var(--gold-soft);color:var(--gold);font-weight:600}
+  #liftApp .wrap{margin:0 0 0 196px;max-width:1400px;padding:24px 28px 48px}
+  #calstrip{margin:0 0 0 196px;max-width:none;justify-content:flex-start;gap:6px;padding:18px 28px 0}
+  #liftApp:not(:has(#pg-today.on)) #calstrip{display:none}
+  .cday{min-width:72px;padding:8px 10px;border-radius:10px 10px 0 0}
+  .cday:hover{background:var(--surface2)}
+  #liftApp button.ghost:hover,#liftApp .tcard:hover{background:var(--surface2)}
+  #liftApp button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  #todayBody{display:grid;grid-template-columns:minmax(300px,36%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:20px;align-items:start}
+  #todayBody>.card{grid-column:1}
+  #todayBody>.card:last-child:not(#banner){grid-column:2;grid-row:1/5}
+  #todayBody .blk,#calDetail .blk{cursor:default;border-bottom:none;padding-bottom:6px}
+  #todayBody .blk .chev,#calDetail .blk .chev{display:none}
+  #todayBody .blkdet,#calDetail .blkdet{display:block}
+  #calBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .calgrid .dc:not(.out):hover{outline:1px solid var(--border2);outline-offset:-1px}
+  .calgrid .dc.today:hover{outline:2px solid var(--gold);outline-offset:-2px}
+  .tgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+  .tcard{padding:30px 16px}
+  #pg-prog.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+  #pg-prog>.card{grid-column:2}
+  #pg-prog>.card:first-child{grid-column:1;grid-row:1/3}
+  #maxList{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));column-gap:32px;row-gap:14px;align-items:start}
+  #maxList svg,#statsBody svg{height:90px!important}
+  #statsBody{columns:2;column-gap:20px}
+  #statsBody>.card,#histBody>.card{break-inside:avoid}
+  #statsBody .card:has(.sess){max-height:560px;overflow-y:auto}
+  #maxList .goalrow{margin-top:8px}
+  .sess .r{white-space:nowrap;padding-left:12px}
+  .sess .top:hover b{color:var(--gold)}
+  #wizTop,#wizBar{padding-left:max(18px,calc(50vw - 360px));padding-right:max(18px,calc(50vw - 360px))}
+  #wizBody{max-width:756px;padding-top:20px}
+  #wizBar button{font-size:15px;padding:10px 14px;border-radius:8px}
+  #wizBar button:hover{background:var(--surface2)}
+  #tsheet .timerrow{max-width:720px;margin:0 auto}
+  #swapsheet{left:max(18px,calc(50vw - 360px));right:max(18px,calc(50vw - 360px))}
+}
+@media (min-width:1500px) and (min-height:500px){#statsBody{columns:3}}
 @media (min-width:900px) and (min-height:500px) and (pointer:coarse){.rs-chip{min-height:44px}}
 @media not all and (min-width:900px) and (min-height:500px){
   #resApp.rs-detail .rs-listside{display:none}
@@ -431,7 +481,7 @@ mark{background:rgba(217,169,60,.38);color:inherit;border-radius:3px;padding:0 1
   <button class="rh-tile live" id="rhLift" data-section="lift"><b>Lift</b><small id="rhLiftSub">Today's workout, calendar, maxes, stats</small></button>
   <a class="rh-tile live" data-section="budget" href="https://reggi.taildc9cad.ts.net:8790/budget" rel="noopener" style="text-decoration:none"><b>Budget</b><small>This month's spending snapshot · Needs Tailscale on</small></a>
   <button class="rh-tile live" id="rhResearch" data-section="research"><b>Research</b><small>Topics, decisions, reports and to-do steps</small></button>
-  <div class="rh-build">Raya Home · home-1.4 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi · research</div>
+  <div class="rh-build">Raya Home · home-1.5 · 2026-12-17 · lift = RayaLift v20 · budget on Reggi · research</div>
 </div>
 <div id="resApp" hidden>
   <div class="rs-top"><button class="rh-back rs-back" id="rsHome" aria-label="Back to Home">&#8249;</button><h1 class="rh-mark">RAYA <span>RESEARCH</span></h1></div>
@@ -1216,7 +1266,7 @@ const Draft={
  card(){const d=this.get();if(!d||Wiz.active)return '';let n=0;const s=(d.res&&d.res.sets)||{};for(const k in s)(s[k]||[]).forEach(x=>{if(x&&x.done)n++;});
    const when=new Date(d.t0||d.savedAt).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'});
    return `<div class="card" id="draftCard" style="border:1px solid var(--gold)"><div class="eyebrow">Session in progress</div>
-     <div class="big" style="font-size:20px">${d.title||'Workout'}</div><div class="sub">Started ${when} · ${n} set${n===1?'':'s'} checked off · saved on this phone</div>
+     <div class="big" style="font-size:20px">${d.title||'Workout'}</div><div class="sub">Started ${when} · ${n} set${n===1?'':'s'} checked off · saved on this device</div>
      <button class="primary" style="margin-top:14px" onclick="Wiz.resume()">Resume session</button>
      <button class="ghost" style="margin-top:8px;width:100%;padding:11px" onclick="Draft.discard()">Discard</button></div>`;}
 };
@@ -1253,8 +1303,8 @@ function renderProg(){
     const hist=[];for(const s of SESS){for(const key in (s.blocks||{})){const b=s.blocks[key];if(b&&b.name===n&&Array.isArray(b.sets)){const done=b.sets.filter(x=>+x.lb>0&&(x.done||true));if(!done.length)continue;
       const top=done.reduce((a,x)=>(e1rm(+x.lb,+x.reps)>e1rm(+a.lb,+a.reps)?x:a));hist.push({d:s.session_date,lb:+top.lb,reps:+top.reps,e:e1rm(+top.lb,+top.reps)});}}}
     const recent=hist.slice(-6);const fixed=m&&m.method==='manual';
-    return `<div class="maxrow"><div class="mn">${n}<small>${m?((fixed?'entered — fixed until you change it':'auto-updating')+' · '+fmtD(m.updated_at.slice(0,10))):d}</small></div><div class="mv${m?'':' empty'}">${m?Math.round(m.working_max)+' lb':'not set'}</div></div>`+goalHtml(k,m)+(BAR_CAP[k]?`<div class="goalrow"><div class="gl"><span>🛑 Bar cap <b>${BAR_CAP[k]} lb</b> · back</span><span>${m&&m.working_max*0.8>BAR_CAP[k]?'workouts above it switch to reps/tempo':'never loads past it'}</span></div></div>`:'')+
-      (recent.length?`<div style="margin:-6px 0 12px">${svgChart(recent.map(x=>x.e),'#B8891F')}<div class="lastline">${recent.map(x=>`<b>${x.lb}×${x.reps}</b> <span style="color:var(--faint)">${fmtD(x.d)}</span>`).join(' &nbsp;·&nbsp; ')}</div></div>`:'');}).join('');
+    return `<div class="mxl"><div class="maxrow"><div class="mn">${n}<small>${m?((fixed?'entered — fixed until you change it':'auto-updating')+' · '+fmtD(m.updated_at.slice(0,10))):d}</small></div><div class="mv${m?'':' empty'}">${m?Math.round(m.working_max)+' lb':'not set'}</div></div>`+goalHtml(k,m)+(BAR_CAP[k]?`<div class="goalrow"><div class="gl"><span>🛑 Bar cap <b>${BAR_CAP[k]} lb</b> · back</span><span>${m&&m.working_max*0.8>BAR_CAP[k]?'workouts above it switch to reps/tempo':'never loads past it'}</span></div></div>`:'')+
+      (recent.length?`<div style="margin:-6px 0 12px">${svgChart(recent.map(x=>x.e),'#B8891F')}<div class="lastline">${recent.map(x=>`<b>${x.lb}×${x.reps}</b> <span style="color:var(--faint)">${fmtD(x.d)}</span>`).join(' &nbsp;·&nbsp; ')}</div></div>`:'')+'</div>';}).join('');
 }
 async function saveMaxManual(){const lift=$('mxLift').value,v=+$('mxVal').value;if(!v){toast('Enter a value');return;}
   await api('/lift_maxes?lift=eq.'+lift,{method:'POST',headers:{'Prefer':'resolution=merge-duplicates'},body:JSON.stringify({lift,working_max:v,method:'manual',updated_at:new Date().toISOString()})});
@@ -1770,7 +1820,7 @@ const RH=(function(){
     el('rhGo').onclick=signIn;el('rhPass').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
     el('rhLift').onclick=lift;el('rhBack').onclick=home;
     el('rhResearch').onclick=RS.open;RS.wire();     // Research (RESEARCHTAB_1217)
-    el('rhOut').onclick=async()=>{if(!confirm('Sign out of Raya Home on this phone?'))return;await sb.auth.signOut().catch(()=>{});
+    el('rhOut').onclick=async()=>{if(!confirm('Sign out of Raya Home on this device?'))return;await sb.auth.signOut().catch(()=>{});
       try{localStorage.removeItem(STORE);}catch(e){}delete H.Authorization;booted=false;STATE=null;RS.clear();authScreen('Signed out.');};
     sb.auth.onAuthStateChange((ev,s)=>{if(s)H.Authorization='Bearer '+s.access_token;});
     let s=null;try{s=(await sb.auth.getSession()).data.session;}catch(e){}
